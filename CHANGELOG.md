@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The rule for a safe path is the one of the suite:** the check of a path of a manifest is `eh3d-safepath` from EH3D-COMMON (built next to this repository like the other siblings) instead of a copy of its own. Nothing that was refused is taken now; a part of more than 255 bytes is refused too, besides the configured limit of the whole path. 2 more tests of the Rust code compare the shared rule with the old one on a list of awkward paths.
+
 ## [0.0.7] - Reserved Windows names and files with a byte order mark are handled safely
 
 - **The test count in the README is the current one:** the README in the eight languages says 217 tests of the Rust code, as the status page does; the translations have no native review.
