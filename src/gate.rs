@@ -65,6 +65,8 @@ impl Baseline {
                 what: "baseline bytes",
             });
         }
+        // the byte order mark that some editors of Windows put at the start of a UTF-8 file is not part of the text
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
         let baseline: Baseline = serde_json::from_str(text).map_err(|_| LabError::BadBaseline)?;
         if baseline.version != BASELINE_VERSION || baseline.cases.len() > config.max_entries {
             return Err(LabError::BadBaseline);
@@ -364,5 +366,39 @@ mod tests {
         for needle in [secret, "other-secret", "Private", "secret"] {
             assert!(!all.contains(needle), "{needle:?} leaked");
         }
+    }
+
+    #[test]
+    fn a_baseline_saved_with_a_byte_order_mark_is_read() {
+        let config = Config::default();
+        let json = Baseline::from_results(&run("a\tL0\tpass\nb\tL1\tfail:file-error\n"), &config)
+            .to_json()
+            .unwrap();
+        let marked = format!("\u{feff}{json}");
+        assert_eq!(
+            Baseline::from_json(&marked, &config).unwrap(),
+            Baseline::from_json(&json, &config).unwrap()
+        );
+        assert!(Baseline::from_json(&format!("\u{feff}{marked}"), &config).is_err());
+    }
+
+    #[test]
+    fn a_run_with_a_results_file_saved_with_a_byte_order_mark_is_the_same_run_for_the_gate() {
+        let config = Config::default();
+        let base = "a\tL0\tpass\nb\tL0\tpass\n";
+        let now = "\u{feff}a\tL0\tpass\nb\tL0\tpass\n";
+        let report = gate(base, now, &config);
+        assert!(report.passed, "{report:?}");
+        assert!(report.missing.is_empty() && report.new_failures.is_empty());
+    }
+
+    #[test]
+    fn an_empty_baseline_lets_any_run_through_and_an_empty_run_fails_a_baseline_with_cases() {
+        let config = Config::default();
+        assert!(gate("", "a\tL0\tfail:file-error\n", &config).passed);
+        assert!(gate("", "", &config).passed);
+        let report = gate("a\tL0\tpass\n", "", &config);
+        assert!(!report.passed);
+        assert_eq!(report.missing.len(), 1);
     }
 }

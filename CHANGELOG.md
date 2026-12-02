@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A name that Windows reads as something else is not a safe path of a golden set:** the name of a device (`NUL`, `CON`, `AUX`, `PRN`, `COM1` to `COM9`, `LPT1` to `LPT9`, in any case and with any extension), a part that ends in a dot or a space, and the characters `< > " | ? *`. A manifest that lists one is refused, and a directory that holds one is skipped by the corpus run instead of being opened.
+- **A results file saved with a byte order mark keeps the name of its first case:** the mark became part of the name, so the first case of a run was a different case from the same case of the baseline and the gate reported it as missing.
+- **A manifest, a baseline or a settings file saved with a byte order mark is read:** editors of Windows put the mark at the start of a UTF-8 file and it was refused.
+- **The settings refuse a size of zero for `max_path_bytes`, `max_manifest_bytes` and `max_results_bytes`:** each would refuse every path or every file.
+- **10 more tests** of the Rust code: the names of Windows in a manifest, the byte order mark in a manifest, a results file, a baseline and the settings, line ends and blank lines in a manifest, the parts of a results line, an empty baseline and an empty run, and the numbers of the settings.
+
 ## [0.0.6] - Case names with control characters are refused
 
 - **A case name with a control character is refused by `oracle`:** the names are printed in the results file that `baseline` reads; a golden or observed file whose case name holds a lone carriage return, an escape, another control character or a line separator is refused with its line number.

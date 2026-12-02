@@ -14,7 +14,9 @@ use std::path::Path;
 pub const MANIFEST_NAME: &str = "SHA256SUMS";
 
 /// Check that a path is a safe relative path: `/` separated, no empty, `.` or `..` part, no
-/// backslash, colon or control character, and within the configured length.
+/// backslash, colon or control character, within the configured length, and nothing that Windows
+/// reads as something else (the name of a device such as `NUL` or `COM1` with or without an
+/// extension, a part that ends in a dot or a space, one of the characters `< > " | ? *`).
 pub fn check_path(path: &str, config: &Config, line: usize) -> Result<(), LabError> {
     let bad = LabError::BadPath { line };
     if path.is_empty() || path.len() > config.max_path_bytes {
@@ -26,13 +28,56 @@ pub fn check_path(path: &str, config: &Config, line: usize) -> Result<(), LabErr
     {
         return Err(bad);
     }
-    if path
-        .split('/')
-        .any(|part| part.is_empty() || part == "." || part == "..")
-    {
+    if path.split('/').any(|part| !is_plain_part(part)) {
         return Err(bad);
     }
     Ok(())
+}
+
+fn is_plain_part(part: &str) -> bool {
+    !part.is_empty()
+        && part != "."
+        && part != ".."
+        && !part.ends_with('.')
+        && !part.ends_with(' ')
+        && !part
+            .chars()
+            .any(|c| matches!(c, '<' | '>' | '"' | '|' | '?' | '*'))
+        && !is_device_name(part)
+}
+
+/// Whether Windows takes the name for a device: the part before the first dot, without the spaces that end it, is one of the reserved names in any case.
+fn is_device_name(part: &str) -> bool {
+    let stem = part
+        .split('.')
+        .next()
+        .unwrap_or("")
+        .trim_end_matches(' ')
+        .to_ascii_uppercase();
+    if matches!(
+        stem.as_str(),
+        "CON" | "PRN" | "AUX" | "NUL" | "CONIN$" | "CONOUT$"
+    ) {
+        return true;
+    }
+    ["COM", "LPT"].iter().any(|prefix| {
+        stem.strip_prefix(prefix).is_some_and(|digit| {
+            matches!(
+                digit,
+                "1" | "2"
+                    | "3"
+                    | "4"
+                    | "5"
+                    | "6"
+                    | "7"
+                    | "8"
+                    | "9"
+                    | "\u{b9}"
+                    | "\u{b2}"
+                    | "\u{b3}"
+            )
+        })
+    })
 }
 
 /// The files of a golden set and the SHA-256 of each.
@@ -99,7 +144,13 @@ impl Manifest {
             });
         }
         let mut manifest = Manifest::new();
-        for (index, raw) in text.lines().enumerate() {
+        // the byte order mark that some editors of Windows put at the start of a UTF-8 file is not part of the text
+        for (index, raw) in text
+            .strip_prefix('\u{feff}')
+            .unwrap_or(text)
+            .lines()
+            .enumerate()
+        {
             let line = index + 1;
             if raw.is_empty() {
                 continue;
@@ -311,5 +362,83 @@ mod tests {
             Manifest::from_dir(&gone, &cfg()),
             Err(LabError::Io { .. })
         ));
+    }
+
+    #[test]
+    fn a_name_that_windows_reads_as_a_device_or_as_another_file_is_refused() {
+        let h = sha256_hex(b"x");
+        for path in [
+            "NUL",
+            "nul",
+            "set/Aux",
+            "set/prn.txt",
+            "set/com1",
+            "set/COM9.lbr",
+            "set/lpt3.log",
+            "set/nul .txt",
+            "set/com\u{b9}",
+            "set/CONIN$",
+            "set/CONOUT$",
+            "a.",
+            "a/b ",
+            "a/b...",
+            "a/b?.lbr",
+            "a/b*",
+            "a/<b>",
+            "a/\"b\"",
+            "a/b|c",
+            "a/\u{85}b",
+        ] {
+            let mut m = Manifest::new();
+            assert!(
+                matches!(
+                    m.insert(path, &h, &cfg(), 4),
+                    Err(LabError::BadPath { line: 4 })
+                ),
+                "{path:?} must be refused"
+            );
+        }
+        for path in [
+            "console.lbr",
+            "set/auxiliary.sch",
+            "set/nullable",
+            "set/com10",
+            "set/com",
+            "set/lpt0",
+            "set/.nul",
+            "set/a.nul",
+            "set/a b.brd",
+            "\u{e9}/\u{4e2d}\u{6587}.lbr",
+        ] {
+            let mut m = Manifest::new();
+            assert!(
+                m.insert(path, &h, &cfg(), 1).is_ok(),
+                "{path:?} must be accepted"
+            );
+        }
+    }
+
+    #[test]
+    fn a_manifest_saved_with_a_byte_order_mark_is_read_and_one_with_it_twice_is_not() {
+        let h = sha256_hex(b"x");
+        let text = format!("\u{feff}{h}  a.txt\n{h}  b.txt\n");
+        let m = Manifest::parse(&text, &cfg()).unwrap();
+        assert_eq!(m.len(), 2);
+        assert!(m.contains("a.txt"));
+        assert!(Manifest::parse(&format!("\u{feff}{text}"), &cfg()).is_err());
+        assert!(Manifest::parse(&format!("{h}  a.txt\n\u{feff}{h}  b.txt\n"), &cfg()).is_err());
+        assert!(Manifest::parse("\u{feff}", &cfg()).unwrap().is_empty());
+    }
+
+    #[test]
+    fn windows_line_ends_a_missing_final_line_end_and_blank_lines_are_read_alike() {
+        let h = sha256_hex(b"x");
+        let unix = Manifest::parse(&format!("{h}  a.txt\n{h}  b.txt\n"), &cfg()).unwrap();
+        let windows = Manifest::parse(&format!("{h}  a.txt\r\n{h}  b.txt\r\n"), &cfg()).unwrap();
+        let bare = Manifest::parse(&format!("\n{h}  a.txt\n\n{h}  b.txt"), &cfg()).unwrap();
+        assert_eq!(unix, windows);
+        assert_eq!(unix, bare);
+        // a line with only blanks is not a blank line
+        assert!(Manifest::parse(&format!("{h}  a.txt\n  \n"), &cfg()).is_err());
     }
 }

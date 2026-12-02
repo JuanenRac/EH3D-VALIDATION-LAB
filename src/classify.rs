@@ -109,7 +109,14 @@ pub fn parse_results(text: &str, config: &Config) -> Result<Vec<CaseResult>, Lab
     }
     let mut results = Vec::new();
     let mut seen = BTreeSet::new();
-    for (index, raw) in text.lines().enumerate() {
+    // the byte order mark that some editors of Windows put at the start of a UTF-8 file is not part of the text
+    // kept, the first case would be named differently from the same case of the baseline
+    for (index, raw) in text
+        .strip_prefix('\u{feff}')
+        .unwrap_or(text)
+        .lines()
+        .enumerate()
+    {
         let line = index + 1;
         if raw.trim().is_empty() || raw.starts_with('#') {
             continue;
@@ -229,5 +236,48 @@ mod tests {
             parse_results("a\tL1\tpass\n", &config),
             Err(LabError::TooLarge { .. })
         ));
+    }
+
+    #[test]
+    fn a_results_file_saved_with_a_byte_order_mark_names_its_first_case_without_the_mark() {
+        let config = Config::default();
+        let plain = parse_results("first\tL0\tpass\nsecond\tL1\tpass\n", &config).unwrap();
+        let marked = parse_results("\u{feff}first\tL0\tpass\nsecond\tL1\tpass\n", &config).unwrap();
+        assert_eq!(plain, marked);
+        assert_eq!(marked[0].case, "first");
+        assert!(
+            parse_results("\u{feff}\u{feff}first\tL0\tpass\n", &config).unwrap()[0]
+                .case
+                .starts_with('\u{feff}')
+        );
+        assert!(parse_results("\u{feff}", &config).unwrap().is_empty());
+    }
+
+    #[test]
+    fn a_results_line_with_blanks_around_its_parts_or_the_wrong_number_of_parts_is_refused() {
+        let config = Config::default();
+        for bad in [
+            "a\tL0",
+            "a\tL0\tpass\textra",
+            "a\t L0\tpass",
+            "a\tL0\t pass",
+            "a\tL0\tpass ",
+            "a\tL0\tPASS",
+            "a\tL0\tfail:",
+            "a\tL0\tfail: file-error",
+            "a\tL0\tfail:File-Error",
+            "\tL0\tpass",
+            "a\tL6\tpass",
+            "a\tL01\tpass",
+            "a  L0  pass",
+        ] {
+            assert!(
+                parse_results(&format!("{bad}\n"), &config).is_err(),
+                "{bad:?}"
+            );
+        }
+        // a case name with blanks inside or around it is a name
+        let r = parse_results(" a b \tL0\tpass\n", &config).unwrap();
+        assert_eq!(r[0].case, " a b ");
     }
 }

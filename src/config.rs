@@ -53,7 +53,13 @@ impl Config {
     /// Parse a configuration text. Blank lines and lines starting with `#` are ignored.
     pub fn parse(text: &str) -> Result<Config, LabError> {
         let mut config = Config::default();
-        for (index, raw) in text.lines().enumerate() {
+        // the byte order mark that some editors of Windows put at the start of a UTF-8 file is not part of the text
+        for (index, raw) in text
+            .strip_prefix('\u{feff}')
+            .unwrap_or(text)
+            .lines()
+            .enumerate()
+        {
             let line = index + 1;
             let trimmed = raw.trim();
             if trimmed.is_empty() || trimmed.starts_with('#') {
@@ -78,12 +84,18 @@ impl Config {
                 "max_entries" => {
                     config.max_entries = value.parse().ok().filter(|n| *n >= 1).ok_or_else(bad)?
                 }
-                "max_path_bytes" => config.max_path_bytes = value.parse().map_err(|_| bad())?,
+                // a size of zero would refuse every path or every file
+                "max_path_bytes" => {
+                    config.max_path_bytes =
+                        value.parse().ok().filter(|n| *n >= 1).ok_or_else(bad)?
+                }
                 "max_manifest_bytes" => {
-                    config.max_manifest_bytes = value.parse().map_err(|_| bad())?
+                    config.max_manifest_bytes =
+                        value.parse().ok().filter(|n| *n >= 1).ok_or_else(bad)?
                 }
                 "max_results_bytes" => {
-                    config.max_results_bytes = value.parse().map_err(|_| bad())?
+                    config.max_results_bytes =
+                        value.parse().ok().filter(|n| *n >= 1).ok_or_else(bad)?
                 }
                 "report_salt" => config.report_salt = value.to_string(),
                 "fail_on_new_failure" => {
@@ -172,5 +184,52 @@ mod tests {
             Config::parse("just words"),
             Err(LabError::ConfigSyntax { line: 1 })
         ));
+    }
+
+    #[test]
+    fn a_byte_order_mark_and_windows_line_ends_of_a_settings_file_are_read() {
+        let config = Config::parse("\u{feff}min_copies = 3\r\nreport_salt = abc\r\n").unwrap();
+        assert_eq!(config.min_copies, 3);
+        assert_eq!(config.report_salt, "abc");
+        assert_eq!(Config::parse("\u{feff}").unwrap(), Config::default());
+        assert!(Config::parse("min_copies = 3\n\u{feff}min_copies = 4\n").is_err());
+    }
+
+    #[test]
+    fn a_size_of_zero_is_refused_and_the_numbers_are_read_as_written() {
+        for key in [
+            "max_path_bytes",
+            "max_manifest_bytes",
+            "max_results_bytes",
+            "max_entries",
+            "min_copies",
+        ] {
+            assert!(
+                matches!(
+                    Config::parse(&format!("{key} = 0\n")),
+                    Err(LabError::ConfigBadValue { line: 1, .. })
+                ),
+                "{key}"
+            );
+            assert!(Config::parse(&format!("{key} = 1\n")).is_ok(), "{key}");
+            for bad in ["-1", "1.5", "1e3", "", "one"] {
+                assert!(
+                    Config::parse(&format!("{key} = {bad}\n")).is_err(),
+                    "{key} {bad:?}"
+                );
+            }
+        }
+        for bad in [
+            "corpus_head_bytes = 15",
+            "corpus_head_bytes = 1048577",
+            "corpus_extensions = lbr,",
+            "corpus_extensions = LBR,xyz",
+            "corpus_extensions = ",
+        ] {
+            assert!(Config::parse(&format!("{bad}\n")).is_err(), "{bad:?}");
+        }
+        let c = Config::parse("corpus_extensions = LBR , Sch\ncorpus_head_bytes = 16\n").unwrap();
+        assert_eq!(c.corpus_extensions, vec!["lbr", "sch"]);
+        assert_eq!(c.corpus_head_bytes, 16);
     }
 }
