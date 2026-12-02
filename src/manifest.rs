@@ -6,6 +6,7 @@
 use crate::config::Config;
 use crate::error::LabError;
 use crate::hash::{is_sha256_hex, sha256_reader};
+use eh3d_safepath::{check_path_with, PathLimits, DEFAULT_MAX_PART_BYTES};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
@@ -13,71 +14,16 @@ use std::path::Path;
 /// Name of the manifest file inside a golden set; it is never listed in itself.
 pub const MANIFEST_NAME: &str = "SHA256SUMS";
 
-/// Check that a path is a safe relative path: `/` separated, no empty, `.` or `..` part, no
-/// backslash, colon or control character, within the configured length, and nothing that Windows
-/// reads as something else (the name of a device such as `NUL` or `COM1` with or without an
-/// extension, a part that ends in a dot or a space, one of the characters `< > " | ? *`).
+/// Check that a path is a safe relative path with the one rule of the suite (`eh3d-safepath`): `/` separated, no empty, `.` or
+/// `..` part, no backslash, colon or control character, within the configured length (a part may have at most 255 bytes), and
+/// nothing that Windows reads as something else (the name of a device such as `NUL` or `COM1` with or without an extension, a
+/// part that ends in a dot or a space, one of the characters `< > " | ? *`).
 pub fn check_path(path: &str, config: &Config, line: usize) -> Result<(), LabError> {
-    let bad = LabError::BadPath { line };
-    if path.is_empty() || path.len() > config.max_path_bytes {
-        return Err(bad);
-    }
-    if path
-        .chars()
-        .any(|c| c.is_control() || c == '\\' || c == ':')
-    {
-        return Err(bad);
-    }
-    if path.split('/').any(|part| !is_plain_part(part)) {
-        return Err(bad);
-    }
-    Ok(())
-}
-
-fn is_plain_part(part: &str) -> bool {
-    !part.is_empty()
-        && part != "."
-        && part != ".."
-        && !part.ends_with('.')
-        && !part.ends_with(' ')
-        && !part
-            .chars()
-            .any(|c| matches!(c, '<' | '>' | '"' | '|' | '?' | '*'))
-        && !is_device_name(part)
-}
-
-/// Whether Windows takes the name for a device: the part before the first dot, without the spaces that end it, is one of the reserved names in any case.
-fn is_device_name(part: &str) -> bool {
-    let stem = part
-        .split('.')
-        .next()
-        .unwrap_or("")
-        .trim_end_matches(' ')
-        .to_ascii_uppercase();
-    if matches!(
-        stem.as_str(),
-        "CON" | "PRN" | "AUX" | "NUL" | "CONIN$" | "CONOUT$"
-    ) {
-        return true;
-    }
-    ["COM", "LPT"].iter().any(|prefix| {
-        stem.strip_prefix(prefix).is_some_and(|digit| {
-            matches!(
-                digit,
-                "1" | "2"
-                    | "3"
-                    | "4"
-                    | "5"
-                    | "6"
-                    | "7"
-                    | "8"
-                    | "9"
-                    | "\u{b9}"
-                    | "\u{b2}"
-                    | "\u{b3}"
-            )
-        })
-    })
+    let limits = PathLimits {
+        max_path_bytes: config.max_path_bytes,
+        max_part_bytes: DEFAULT_MAX_PART_BYTES,
+    };
+    check_path_with(path, &limits).map_err(|_| LabError::BadPath { line })
 }
 
 /// The files of a golden set and the SHA-256 of each.
