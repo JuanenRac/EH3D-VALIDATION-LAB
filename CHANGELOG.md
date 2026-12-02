@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.7] - Reserved Windows names and files with a byte order mark are handled safely
+
 - **The test count in the README is the current one:** the README in the eight languages says 217 tests of the Rust code, as the status page does; the translations have no native review.
 - **A name that Windows reads as something else is not a safe path of a golden set:** the name of a device (`NUL`, `CON`, `AUX`, `PRN`, `COM1` to `COM9`, `LPT1` to `LPT9`, in any case and with any extension), a part that ends in a dot or a space, and the characters `< > " | ? *`. A manifest that lists one is refused, and a directory that holds one is skipped by the corpus run instead of being opened.
 - **A results file saved with a byte order mark keeps the name of its first case:** the mark became part of the name, so the first case of a run was a different case from the same case of the baseline and the gate reported it as missing.
