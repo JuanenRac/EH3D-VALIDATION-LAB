@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-VALIDATION-LAB - src/hash.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! SHA-256 of bytes and of files, as 64 lower-case hexadecimal digits.
 

@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-VALIDATION-LAB - src/corpus.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The corpus of real design files, measured and copied without ever being changed.
 //!

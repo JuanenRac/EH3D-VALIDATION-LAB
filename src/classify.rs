@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-VALIDATION-LAB - src/classify.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Results of a corpus run: a level of agreement for each case and, for every failure, one of three classes.
 //! A failure without a class cannot be built, so an unclassified failure never reaches a gate.

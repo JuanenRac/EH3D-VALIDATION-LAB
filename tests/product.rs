@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-VALIDATION-LAB - tests/product.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 //! Tests of the behaviour of the laboratory: the levels and classes, the results files, the manifest and its paths, the verification of copies, the gate that a
 //! rate never drops, the comparison with golden files, the corpus and the command line. Limits are tested at the exact edge, damaged input must be refused
 //! with a typed error, and the properties (round trips, stable order, idempotence) must hold for every seed.

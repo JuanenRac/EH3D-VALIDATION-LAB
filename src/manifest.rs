@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-VALIDATION-LAB - src/manifest.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The manifest of a golden set: one line `<sha256>  <relative path>` per file, in the plain
 //! `SHA256SUMS` form that standard checksum tools also read. Written sorted, so the same set

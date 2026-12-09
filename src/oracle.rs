@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-VALIDATION-LAB - src/oracle.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The oracle of golden files: what a reference program said about a case, compared with what the tool under test says.
 //!

@@ -1,3 +1,8 @@
+// =============================================================================
+// EH3D-VALIDATION-LAB - tests/safepath_parity.rs
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The rule for a safe path is the one of the suite (`eh3d-safepath`). This file keeps the rule that the manifest had of its own
 //! before, and shows that the shared one refuses everything that it refused and takes everything that it took.
