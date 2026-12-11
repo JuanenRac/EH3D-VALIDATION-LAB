@@ -53,8 +53,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "eh3d-safepath"
+version = "0.0.1"
+
+[[package]]
 name = "eh3d-validation-lab"
-version = "0.0.7"
+version = "0.0.8"
 dependencies = [
  "eh3d-safepath",
  "serde",
@@ -63,10 +67,6 @@ dependencies = [
  "tempfile",
  "thiserror",
 ]
-
-[[package]]
-name = "eh3d-safepath"
-version = "0.0.1"
 
 [[package]]
 name = "errno"

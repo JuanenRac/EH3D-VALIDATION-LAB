@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.8] - Files are read with their size limit held, and a result that cannot be written is told, and a case can be reduced and anonymised
+
 - **A failing case can be reduced and anonymised:** `reduce` (in the library) is delta debugging: it removes pieces of a failing case, asking the caller whether the case still fails, until no single piece can be removed (a selection that still fails and is 1-minimal), in at most `reduce_max_tests` questions (10 000 by default); when it stops at the limit the result says so and still fails. A case that does not fail as it is is an error. `anonymise <input> [<keep-words> [<names>]]` replaces every word and number of a text with a neutral one (`w0001`, `1000`...), equal ones with equal replacements, except the words of the keep list; with a list of names that must not leave, it prints nothing and exits with 1 when one of them is still in the result. New settings `reduce_max_tests` and `anonymise_numbers` (on by default, so no recognisable geometry leaves the machine). The question of whether a real case still fails needs the readers of the design tool, so nothing has reduced a real project.
 - **25 more tests** of the Rust code for the above, among them seeded campaigns that check that a reduction is always a failing selection that is 1-minimal and that no word of the original survives except the keep list. Written on a branch and run on one computer only (`cargo clippy -D warnings` and `cargo test`).
 
