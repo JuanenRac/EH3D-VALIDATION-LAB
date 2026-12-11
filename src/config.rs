@@ -34,6 +34,10 @@ pub struct Config {
     pub corpus_extensions: Vec<String>,
     /// How many bytes of the start of a design file are looked at to tell its family and version.
     pub corpus_head_bytes: usize,
+    /// The most questions a reduction of a failing case may ask (each one runs the check of the caller).
+    pub reduce_max_tests: usize,
+    /// Anonymising a case replaces its numbers too, so that no recognisable geometry leaves the machine (off: the numbers stay).
+    pub anonymise_numbers: bool,
 }
 
 impl Default for Config {
@@ -50,6 +54,8 @@ impl Default for Config {
             fail_on_missing_case: true,
             corpus_extensions: vec!["lbr".into(), "sch".into(), "brd".into()],
             corpus_head_bytes: 4096,
+            reduce_max_tests: 10_000,
+            anonymise_numbers: true,
         }
     }
 }
@@ -129,6 +135,13 @@ impl Config {
                         return Err(bad());
                     }
                     config.corpus_head_bytes = n;
+                }
+                "reduce_max_tests" => {
+                    config.reduce_max_tests =
+                        value.parse().ok().filter(|n| *n >= 1).ok_or_else(bad)?
+                }
+                "anonymise_numbers" => {
+                    config.anonymise_numbers = parse_bool(value).ok_or_else(bad)?
                 }
                 _ => {
                     return Err(LabError::ConfigUnknownKey {

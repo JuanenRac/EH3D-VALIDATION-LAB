@@ -21,6 +21,7 @@ pub mod gate;
 pub mod hash;
 pub mod manifest;
 pub mod oracle;
+pub mod reduce;
 pub mod verify;
 
 pub use error::LabError;

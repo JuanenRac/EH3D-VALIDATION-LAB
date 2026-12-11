@@ -16,6 +16,7 @@ use crate::gate::{evaluate, Baseline};
 use crate::hash::opaque_id;
 use crate::manifest::{Manifest, MANIFEST_NAME};
 use crate::oracle;
+use crate::reduce;
 use crate::verify::{verify_copies, EntryStatus};
 use std::fs;
 use std::io::{Read, Write};
@@ -32,6 +33,10 @@ eh3d-validation-lab [--config FILE] <command>
   corpus-inventory <dir>                  count the design files of a folder by level and by family and version
   oracle <golden.tsv> <observed.tsv>      compare what the tool says with the golden file; prints a results file for `baseline` and `gate`
   corpus-copy <dir> <target>              make a checked working copy of the design files, with a SHA256SUMS
+  anonymise <input> [<keep-words> [<names>]]
+                                          print the text with every word and number replaced by a neutral one, except the words of the keep list
+                                          (one per line, the words that make up the format); with a list of names that must not leave, it
+                                          prints nothing and exits 1 when one of them is still in the result
 
 Reports show only hashes, levels, classes and counts unless --show-paths is given.
 ";
@@ -196,6 +201,35 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Failure> {
                 "manifest_sha256": report.manifest_sha256, "set_digest": report.set_digest,
             });
             let _ = writeln!(out, "{value:#}");
+            Ok(0)
+        }
+        ("anonymise", [input, extra @ ..]) if extra.len() <= 2 => {
+            let text = read_text(Path::new(input), config.max_results_bytes)?;
+            let keep = match extra.first() {
+                Some(path) => {
+                    reduce::word_list(&read_text(Path::new(path), config.max_results_bytes)?)
+                }
+                None => Default::default(),
+            };
+            let names: Vec<String> = match extra.get(1) {
+                Some(path) => {
+                    reduce::word_list(&read_text(Path::new(path), config.max_results_bytes)?)
+                        .into_iter()
+                        .collect()
+                }
+                None => Vec::new(),
+            };
+            let result = reduce::anonymise(&text, &keep, &config);
+            let left = reduce::remaining(&result.text, &names);
+            if !left.is_empty() {
+                let _ = writeln!(
+                    out,
+                    "# refused: {} of the names that must not leave are still in the text (they are in the keep list or are part of a kept word)",
+                    left.len()
+                );
+                return Ok(1);
+            }
+            let _ = write!(out, "{}", result.text);
             Ok(0)
         }
         ("oracle", [golden, observed]) => {

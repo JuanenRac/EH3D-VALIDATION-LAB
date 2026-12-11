@@ -19,7 +19,7 @@
 
 ---
 
-**Verificação de honestidade - o que funciona hoje:** uma pequena biblioteca Rust com linha de comandos que escreve e verifica o manifesto de somas de controlo de um conjunto de referência contra cópias redundantes, lê ficheiros de resultados em que toda a falha tem de levar uma classe e compara uma execução com uma base de partida através de uma barreira. Tem 217 testes próprios, que passam num computador. Só foi usada com dados criados pelos seus próprios testes: nunca com um corpus real nem com um conjunto de referência real. Não lê nenhum ficheiro de projeto, não executa nenhuma ferramenta de referência e ainda não recolhe por si a saída de nenhuma ferramenta de projeto. A comparação com ficheiros de referência (`oracle`) compara, verificação a verificação, os valores escritos num ficheiro de referência e num ficheiro observado. O redutor de casos e os testes de invariantes não existem.
+**Verificação de honestidade - o que funciona hoje:** uma pequena biblioteca Rust com linha de comandos que escreve e verifica o manifesto de somas de controlo de um conjunto de referência contra cópias redundantes, lê ficheiros de resultados em que toda a falha tem de levar uma classe e compara uma execução com uma base de partida através de uma barreira. Tem 248 testes próprios, que passam num computador. Só foi usada com dados criados pelos seus próprios testes: nunca com um corpus real nem com um conjunto de referência real. Não lê nenhum ficheiro de projeto, não executa nenhuma ferramenta de referência e ainda não recolhe por si a saída de nenhuma ferramenta de projeto. A comparação com ficheiros de referência (`oracle`) compara, verificação a verificação, os valores escritos num ficheiro de referência e num ficheiro observado. O redutor de casos e os testes de invariantes não existem.
 
 ---
 
@@ -46,15 +46,15 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 3 testes da base correm na CI e passam. |
-| Testes | 🟡 | Os 217 testes do código Rust e os 3 da base passam num computador. Usam apenas dados criados pelos próprios testes; nenhum foi executado com um corpus real. Incluem um conjunto de referência simulado cujas cópias falham de propósito (um bit alterado, um ficheiro em falta, um ficheiro a mais, uma pasta no lugar de um ficheiro) e uma ferramenta simulada que piora, perde casos ou devolve resultados cortados. |
+| Testes | 🟡 | Os 248 testes do código Rust e os 3 da base passam num computador. Usam apenas dados criados pelos próprios testes; nenhum foi executado com um corpus real. Incluem um conjunto de referência simulado cujas cópias falham de propósito (um bit alterado, um ficheiro em falta, um ficheiro a mais, uma pasta no lugar de um ficheiro) e uma ferramenta simulada que piora, perde casos ou devolve resultados cortados. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
-| Função planeada | 🟠 | Escrito: manifestos de conjuntos de referência, verificação de cópias, resultados classificados, a comparação com ficheiros de referência e a barreira. Por escrever: o redutor de casos e os testes de invariantes. |
-| Requisitos | 🟠 | 4 de 6 requisitos estão em protótipo, 2 estão apenas planeados e nenhum está validado. |
+| Função planeada | 🟠 | Escrito: manifestos de conjuntos de referência, verificação de cópias, resultados classificados, a comparação com ficheiros de referência e a barreira. Por escrever: os testes de invariantes e a redução de um projeto real, que espera pelos leitores da ferramenta de projeto. |
+| Requisitos | 🟠 | 5 de 6 requisitos estão em protótipo (o redutor de casos e o anonimizador estão escritos e só correram com dados feitos pelos testes), 1 está apenas planeado e nenhum está validado. |
 
 ## 🎯 Visão geral
 
-* **O que existe:** uma biblioteca e uma linha de comandos, sem janela. Escrevem e verificam o manifesto `SHA256SUMS` de um conjunto de referência contra cópias redundantes, leem ficheiros de resultados em que toda a falha leva uma de três classes e comparam uma execução com uma base de partida: a taxa medida de cada nível não pode baixar. Os relatórios mostram apenas hashes, níveis, classes e contagens. O comando `oracle` compara, verificação a verificação, um ficheiro observado com um ficheiro de referência e escreve o ficheiro de resultados.
-* **Planeado:** o redutor de casos, os testes com nome para os invariantes do modelo de projeto e, quando se aplicar, um tipo de tarefa do servidor. Nada disto existe ainda.
+* **O que existe:** uma biblioteca e uma linha de comandos, sem janela. Escrevem e verificam o manifesto `SHA256SUMS` de um conjunto de referência contra cópias redundantes, leem ficheiros de resultados em que toda a falha leva uma de três classes e comparam uma execução com uma base de partida: a taxa medida de cada nível não pode baixar. Os relatórios mostram apenas hashes, níveis, classes e contagens. O comando `oracle` compara, verificação a verificação, um ficheiro observado com um ficheiro de referência e escreve o ficheiro de resultados. Anonimiza também um caso (`anonymise`): cada palavra e número é substituído por um neutro, exceto as palavras de uma lista a manter, e com uma lista de nomes que não podem sair não imprime nada se algum ainda lá estiver; a redução de um caso que falha a um pequeno (depuração por delta) está na biblioteca e espera que uma verificação pergunte.
+* **Planeado:** os leitores da ferramenta de projeto que dizem se um caso ainda falha, os testes com nome para os invariantes do modelo de projeto e, quando se aplicar, um tipo de tarefa do servidor. Nada disto existe ainda.
 
 ## 🧩 Papel no EH3D
 
@@ -84,7 +84,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Testes
 
-O código tem 217 testes (`cargo test`) e a base tem 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
+O código tem 248 testes (`cargo test`) e a base tem 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
 
 ## 🏗️ Compilação e publicação
 
