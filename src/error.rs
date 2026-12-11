@@ -60,6 +60,9 @@ pub enum LabError {
     /// A directory holds something that is not a plain file or folder, or a name that is not UTF-8.
     #[error("unsupported entry in the golden set (link, device or non-UTF-8 name)")]
     UnsupportedEntry,
+    /// A case cannot be reduced.
+    #[error("the case cannot be reduced: {0}")]
+    Reduce(String),
     /// The same copy was named twice, so it cannot count as redundant.
     #[error("the same copy was given more than once")]
     DuplicateCopy,
