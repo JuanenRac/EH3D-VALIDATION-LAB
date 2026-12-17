@@ -17,6 +17,8 @@ name = "eh3d-validation-lab"
 path = "src/main.rs"
 
 [dependencies]
+# the scaffold of a command: the checked output, the text on one line and the bounded read of a file (EH3D-COMMON, built next to this repository)
+eh3d-cli-kit = { version = ">=0.0.1", path = "../EH3D-COMMON/crates/cli-kit" }
 # sha2: the SHA-256 of every golden file (the same crate EH3D-COMMON uses for its packages)
 sha2 = "0.10"
 # serde / serde_json: the baseline and the reports are plain JSON
