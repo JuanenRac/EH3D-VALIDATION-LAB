@@ -130,7 +130,7 @@ version = "0.0.1"
 
 [[package]]
 name = "eh3d-validation-lab"
-version = "0.0.8"
+version = "0.0.9"
 dependencies = [
  "eh3d-cli-kit",
  "eh3d-safepath",
