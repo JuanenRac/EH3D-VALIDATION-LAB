@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Verificação de honestidade - o que funciona hoje:** uma pequena biblioteca Rust com linha de comandos que escreve e verifica o manifesto de somas de controlo de um conjunto de referência contra cópias redundantes, lê ficheiros de resultados em que toda a falha tem de levar uma classe e compara uma execução com uma base de partida através de uma barreira. Tem 248 testes próprios, que passam num computador. Só foi usada com dados criados pelos seus próprios testes: nunca com um corpus real nem com um conjunto de referência real. Não lê nenhum ficheiro de projeto, não executa nenhuma ferramenta de referência e ainda não recolhe por si a saída de nenhuma ferramenta de projeto. A comparação com ficheiros de referência (`oracle`) compara, verificação a verificação, os valores escritos num ficheiro de referência e num ficheiro observado. O redutor de casos e os testes de invariantes não existem.
+**Verificação de honestidade - o que funciona hoje:** uma pequena biblioteca Rust com linha de comandos que escreve e verifica o manifesto de somas de controlo de um conjunto de referência contra cópias redundantes, lê ficheiros de resultados em que toda a falha tem de levar uma classe e compara uma execução com uma base de partida através de uma barreira. Tem 248 testes próprios, que passam num computador. Só foi usada com dados criados pelos seus próprios testes: nunca com um corpus real nem com um conjunto de referência real. Não lê nenhum ficheiro de projeto, não executa nenhuma ferramenta de referência e ainda não recolhe por si a saída de nenhuma ferramenta de projeto. A comparação com ficheiros de referência (`oracle`) compara, verificação a verificação, os valores escritos num ficheiro de referência e num ficheiro observado. Os testes de invariantes não existem, e o redutor de casos (uma função da biblioteca) e `anonymise` só correram com casos feitos pelos próprios testes.
 
 ---
 
@@ -55,7 +55,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Testes | 🟡 | Os 248 testes do código Rust e os 3 da base passam num computador. Usam apenas dados criados pelos próprios testes; nenhum foi executado com um corpus real. Incluem um conjunto de referência simulado cujas cópias falham de propósito (um bit alterado, um ficheiro em falta, um ficheiro a mais, uma pasta no lugar de um ficheiro) e uma ferramenta simulada que piora, perde casos ou devolve resultados cortados. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
 | Função planeada | 🟠 | Escrito: manifestos de conjuntos de referência, verificação de cópias, resultados classificados, a comparação com ficheiros de referência e a barreira. Por escrever: os testes de invariantes e a redução de um projeto real, que espera pelos leitores da ferramenta de projeto. |
-| Requisitos | 🟠 | 5 de 6 requisitos estão em protótipo (o redutor de casos e o anonimizador estão escritos e só correram com dados feitos pelos testes), 1 está apenas planeado e nenhum está validado. |
+| Requisitos | 🟠 | Dos 49 requisitos, 42 estão implementados, 5 em protótipo e 2 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
 
 ## 🎯 Visão geral
 
@@ -139,7 +139,7 @@ EH3D-VALIDATION-LAB/
 
 * Código inicial: só foi executado com dados criados pelos seus próprios testes, nunca com um corpus real nem com um conjunto de referência real.
 * Verifica que as cópias têm os mesmos bytes; pô-las em suportes diferentes cabe ao proprietário.
-* O redutor de casos e os testes de invariantes não estão escritos.
+* Os testes de invariantes não estão escritos, e o redutor de casos só correu com casos feitos pelos próprios testes.
 
 **A seguir**
 

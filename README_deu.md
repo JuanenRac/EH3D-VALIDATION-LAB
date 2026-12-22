@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Ehrlichkeitscheck - was heute tatsächlich läuft:** eine kleine Rust-Bibliothek mit Kommandozeile, die das Prüfsummen-Manifest eines Referenzsatzes schreibt und gegen redundante Kopien prüft, Ergebnisdateien liest, in denen jeder Fehler eine Klasse tragen muss, und einen Lauf über ein Tor mit einer Ausgangsbasis vergleicht. Sie hat 248 eigene Tests, die auf einem Rechner bestehen. Sie wurde nur mit Daten benutzt, die ihre eigenen Tests erzeugen: nie mit einem echten Korpus oder einem echten Referenzsatz. Sie liest keine Entwurfsdatei, startet kein Referenzwerkzeug und übernimmt noch keine Ausgabe eines Entwurfswerkzeugs selbst. Der Vergleich mit Referenzdateien (`oracle`) vergleicht Prüfung für Prüfung die Werte einer Referenzdatei und einer Datei mit den beobachteten Werten. Der Fallreduzierer und die Invariantentests existieren nicht.
+**Ehrlichkeitscheck - was heute tatsächlich läuft:** eine kleine Rust-Bibliothek mit Kommandozeile, die das Prüfsummen-Manifest eines Referenzsatzes schreibt und gegen redundante Kopien prüft, Ergebnisdateien liest, in denen jeder Fehler eine Klasse tragen muss, und einen Lauf über ein Tor mit einer Ausgangsbasis vergleicht. Sie hat 248 eigene Tests, die auf einem Rechner bestehen. Sie wurde nur mit Daten benutzt, die ihre eigenen Tests erzeugen: nie mit einem echten Korpus oder einem echten Referenzsatz. Sie liest keine Entwurfsdatei, startet kein Referenzwerkzeug und übernimmt noch keine Ausgabe eines Entwurfswerkzeugs selbst. Der Vergleich mit Referenzdateien (`oracle`) vergleicht Prüfung für Prüfung die Werte einer Referenzdatei und einer Datei mit den beobachteten Werten. Die Invariantentests existieren nicht, und der Fallreduzierer (eine Funktion der Bibliothek) und `anonymise` liefen nur mit Fällen der eigenen Tests.
 
 ---
 
@@ -55,7 +55,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Tests | 🟡 | Die 248 Tests des Rust-Codes und die 3 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen; keiner lief auf einem echten Korpus. Dazu gehören ein simulierter Referenzsatz, dessen Kopien absichtlich Fehler haben (ein geändertes Bit, eine fehlende Datei, eine zusätzliche Datei, ein Ordner statt einer Datei), und ein simuliertes Werkzeug, das schlechter wird, Fälle verliert oder abgeschnittene Ergebnisse liefert. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
 | Geplante Funktion | 🟠 | Geschrieben: Manifeste von Referenzsätzen, Prüfung der Kopien, klassifizierte Ergebnisse, der Vergleich mit Referenzdateien und das Tor. Nicht geschrieben: die Invariantentests und die Reduktion eines echten Projekts, die auf die Leser des Entwurfswerkzeugs wartet. |
-| Anforderungen | 🟠 | 5 von 6 Anforderungen sind im Prototypstand (der Fallreduzierer und der Anonymisierer sind geschrieben und liefen nur mit Daten, die die Tests erzeugen), 1 ist nur geplant und keine ist validiert. |
+| Anforderungen | 🟠 | Von den 49 Anforderungen sind 42 umgesetzt, 5 im Prototyp und 2 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 
 ## 🎯 Überblick
 
@@ -139,7 +139,7 @@ EH3D-VALIDATION-LAB/
 
 * Früher Code: Er lief nur mit Daten seiner eigenen Tests, nie mit einem echten Korpus oder einem echten Referenzsatz.
 * Er prüft, dass Kopien dieselben Bytes enthalten; sie auf verschiedene Datenträger zu legen, ist Sache des Eigentümers.
-* Der Fallreduzierer und die Invariantentests sind nicht geschrieben.
+* Die Invariantentests sind nicht geschrieben, und der Fallreduzierer lief nur mit Fällen der eigenen Tests.
 
 **Als Nächstes**
 
