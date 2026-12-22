@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Rust%20%2B%20Python-blue.svg" alt="Rust and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-63-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-251-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.8-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | バージョン | `0.0.8` |
 | 成熟度 | 足場 |
-| テスト | 63 |
+| テスト | 251 |
 | 技術スタック | Rust, Python 3.10+ |
 | 実機での動作 | まだハードウェアでは実行していません |
 
@@ -76,7 +76,7 @@ EH3D-VALIDATION-LAB は EH3D Fabrication Suite の PHOENIX ファミリーの一
 
 ## 🚀 クイックスタート
 
-チェックには Python 3.10 以降、コードには Rust ツールチェーンが必要です。
+チェックには Python 3.10 以降、コードには Rust ツールチェーンが必要です。リポジトリ EH3D-COMMON をこのリポジトリの隣にクローンしておく必要があります。共有クレートはそこからパスで取り込みます。
 
 ```bash
 cargo build --release
