@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Comprobación de honestidad - lo que se ejecuta hoy:** una pequeña biblioteca de Rust con línea de comandos que escribe y verifica el manifiesto de sumas de control de un juego dorado contra copias redundantes, lee ficheros de resultados en los que todo fallo debe llevar una clase, y compara una ejecución con una línea base mediante una puerta. Tiene 248 pruebas propias y pasan en un ordenador. Solo se ha usado con datos creados por sus propias pruebas: nunca con un corpus real ni con un juego dorado real. No lee ningún archivo de diseño, no ejecuta ninguna herramienta de referencia y todavía no recoge por sí mismo la salida de ninguna herramienta de diseño. La comparación con archivos dorados (`oracle`) compara, comprobación a comprobación, los valores escritos en un archivo dorado y en un archivo observado. El reductor de casos y las pruebas de invariantes no existen.
+**Comprobación de honestidad - lo que se ejecuta hoy:** una pequeña biblioteca de Rust con línea de comandos que escribe y verifica el manifiesto de sumas de control de un juego dorado contra copias redundantes, lee ficheros de resultados en los que todo fallo debe llevar una clase, y compara una ejecución con una línea base mediante una puerta. Tiene 248 pruebas propias y pasan en un ordenador. Solo se ha usado con datos creados por sus propias pruebas: nunca con un corpus real ni con un juego dorado real. No lee ningún archivo de diseño, no ejecuta ninguna herramienta de referencia y todavía no recoge por sí mismo la salida de ninguna herramienta de diseño. La comparación con archivos dorados (`oracle`) compara, comprobación a comprobación, los valores escritos en un archivo dorado y en un archivo observado. Las pruebas de invariantes no existen, y el reductor de casos (una función de la biblioteca) y `anonymise` solo se han ejecutado con casos hechos por sus propias pruebas.
 
 ---
 
@@ -55,7 +55,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Pruebas | 🟡 | Las 248 pruebas del código Rust y las 3 de la base pasan en un ordenador. Usan solo datos creados por las propias pruebas; ninguna se ha ejecutado con un corpus real. Incluyen un conjunto de referencia simulado cuyas copias fallan a propósito (un bit cambiado, un archivo ausente, un archivo de más, una carpeta en lugar de un archivo) y una herramienta simulada que empeora, pierde casos o devuelve resultados cortados. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Función planificada | 🟠 | Escrito: manifiestos de juegos dorados, verificación de copias, resultados clasificados, la comparación con archivos dorados y la puerta. Sin escribir: las pruebas de invariantes y la reducción de un proyecto real, que espera a los lectores de la herramienta de diseño. |
-| Requisitos | 🟠 | 5 de 6 requisitos están en prototipo (el reductor de casos y el anonimizador están escritos y solo se han ejecutado con datos hechos por las pruebas), 1 solo está planificado y ninguno está validado. |
+| Requisitos | 🟠 | De los 49 requisitos, 42 están implementados, 5 en prototipo y 2 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
 
 ## 🎯 Resumen
 
@@ -139,7 +139,7 @@ EH3D-VALIDATION-LAB/
 
 * Código inicial: solo se ha ejecutado con datos creados por sus propias pruebas, nunca con un corpus real ni con un juego dorado real.
 * Comprueba que las copias contienen los mismos bytes; ponerlas en soportes distintos corresponde al propietario.
-* El reductor de casos y las pruebas de invariantes no están escritos.
+* Las pruebas de invariantes no están escritas, y el reductor de casos solo se ha ejecutado con casos hechos por sus propias pruebas.
 
 **Siguiente**
 

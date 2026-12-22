@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Verifica di onestà - cosa funziona oggi:** una piccola libreria Rust con riga di comando che scrive e verifica il manifesto delle somme di controllo di un insieme di riferimento rispetto a copie ridondanti, legge file di risultati in cui ogni errore deve avere una classe e confronta un'esecuzione con una base di partenza tramite un cancello. Ha 248 test propri e passano su un computer. È stata usata solo con dati creati dai suoi stessi test: mai su un corpus reale né su un vero insieme di riferimento. Non legge alcun file di progetto, non esegue alcuno strumento di riferimento e non acquisisce ancora da sé l'output di alcuno strumento di progettazione. Il confronto con i file di riferimento (`oracle`) confronta, controllo per controllo, i valori scritti in un file di riferimento e in un file osservato. Il riduttore di casi e i test degli invarianti non esistono.
+**Verifica di onestà - cosa funziona oggi:** una piccola libreria Rust con riga di comando che scrive e verifica il manifesto delle somme di controllo di un insieme di riferimento rispetto a copie ridondanti, legge file di risultati in cui ogni errore deve avere una classe e confronta un'esecuzione con una base di partenza tramite un cancello. Ha 248 test propri e passano su un computer. È stata usata solo con dati creati dai suoi stessi test: mai su un corpus reale né su un vero insieme di riferimento. Non legge alcun file di progetto, non esegue alcuno strumento di riferimento e non acquisisce ancora da sé l'output di alcuno strumento di progettazione. Il confronto con i file di riferimento (`oracle`) confronta, controllo per controllo, i valori scritti in un file di riferimento e in un file osservato. I test degli invarianti non esistono, e il riduttore di casi (una funzione della libreria) e `anonymise` sono stati eseguiti solo su casi prodotti dai propri test.
 
 ---
 
@@ -55,7 +55,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Test | 🟡 | I 248 test del codice Rust e i 3 della base passano su un computer. Usano solo dati creati dai test stessi; nessuno è stato eseguito su un corpus reale. Includono un insieme di riferimento simulato le cui copie falliscono di proposito (un bit cambiato, un file mancante, un file in più, una cartella al posto di un file) e uno strumento simulato che peggiora, perde casi o restituisce risultati tagliati. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
 | Funzione pianificata | 🟠 | Scritto: manifesti degli insiemi di riferimento, verifica delle copie, risultati classificati, il confronto con i file di riferimento e il cancello. Non scritto: i test degli invarianti e la riduzione di un progetto reale, che attende i lettori dello strumento di progetto. |
-| Requisiti | 🟠 | 5 requisiti su 6 sono a livello di prototipo (il riduttore di casi e l'anonimizzatore sono scritti ed eseguiti solo su dati prodotti dai test), 1 è solo pianificato e nessuno è convalidato. |
+| Requisiti | 🟠 | Dei 49 requisiti, 42 sono implementati, 5 a livello di prototipo e 2 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
 
 ## 🎯 Panoramica
 
@@ -139,7 +139,7 @@ EH3D-VALIDATION-LAB/
 
 * Codice iniziale: è stato eseguito solo con dati creati dai suoi stessi test, mai su un corpus reale né su un vero insieme di riferimento.
 * Verifica che le copie contengano gli stessi byte; metterle su supporti diversi spetta al proprietario.
-* Il riduttore di casi e i test degli invarianti non sono scritti.
+* I test degli invarianti non sono scritti, e il riduttore di casi è stato eseguito solo su casi prodotti dai propri test.
 
 **Prossimi passi**
 

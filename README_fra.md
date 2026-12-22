@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Vérification d'honnêteté - ce qui tourne aujourd'hui :** une petite bibliothèque Rust avec une ligne de commande qui écrit et vérifie le manifeste de sommes de contrôle d'un jeu de référence face à des copies redondantes, lit des fichiers de résultats où chaque échec doit porter une classe, et compare une exécution à une base de référence au moyen d'une barrière. Elle a 248 tests propres, qui réussissent sur un ordinateur. Elle n'a servi que sur des données fabriquées par ses propres tests : jamais sur un vrai corpus ni sur un vrai jeu de référence. Elle ne lit aucun fichier de conception, n'exécute aucun outil de référence et ne reprend pas encore de lui-même la sortie d'un outil de conception. La comparaison avec les fichiers de référence (`oracle`) compare, vérification par vérification, les valeurs écrites dans un fichier de référence et dans un fichier observé. Le réducteur de cas et les tests d'invariants n'existent pas.
+**Vérification d'honnêteté - ce qui tourne aujourd'hui :** une petite bibliothèque Rust avec une ligne de commande qui écrit et vérifie le manifeste de sommes de contrôle d'un jeu de référence face à des copies redondantes, lit des fichiers de résultats où chaque échec doit porter une classe, et compare une exécution à une base de référence au moyen d'une barrière. Elle a 248 tests propres, qui réussissent sur un ordinateur. Elle n'a servi que sur des données fabriquées par ses propres tests : jamais sur un vrai corpus ni sur un vrai jeu de référence. Elle ne lit aucun fichier de conception, n'exécute aucun outil de référence et ne reprend pas encore de lui-même la sortie d'un outil de conception. La comparaison avec les fichiers de référence (`oracle`) compare, vérification par vérification, les valeurs écrites dans un fichier de référence et dans un fichier observé. Les tests d'invariants n'existent pas, et le réducteur de cas (une fonction de la bibliothèque) et `anonymise` n'ont tourné que sur des cas faits par ses propres tests.
 
 ---
 
@@ -55,7 +55,7 @@ Chaque ligne est une partie de ce dépôt et le feu dit où elle en est aujourd'
 | Tests | 🟡 | Les 248 tests du code Rust et les 3 de la base réussissent sur un ordinateur. Ils n'utilisent que des données fabriquées par les tests eux-mêmes ; aucun n'a tourné sur un vrai corpus. Ils comprennent un jeu de référence simulé dont les copies échouent exprès (un bit changé, un fichier absent, un fichier en trop, un dossier à la place d'un fichier) et un outil simulé qui régresse, perd des cas ou rend des résultats coupés. |
 | Matériel réel | 🟠 | Non exécuté sur une machine ni une carte : rien ici n'a été essayé sur du matériel. |
 | Fonction prévue | 🟠 | Écrit : manifestes de jeux de référence, vérification des copies, résultats classés, la comparaison avec les fichiers de référence et la barrière. Pas écrit : les tests d'invariants et la réduction d'un vrai projet, qui attend les lecteurs de l'outil de conception. |
-| Exigences | 🟠 | 5 exigences sur 6 sont au stade de prototype (le réducteur de cas et l'anonymiseur sont écrits et n'ont tourné que sur des données faites par les tests), 1 est seulement prévue et aucune n'est validée. |
+| Exigences | 🟠 | Sur les 49 exigences, 42 sont mises en œuvre, 5 sont au stade de prototype et 2 sont prévues ; aucune n'est validée, et tout n'a tourné que sur des données faites par les tests. |
 
 ## 🎯 Présentation
 
@@ -139,7 +139,7 @@ EH3D-VALIDATION-LAB/
 
 * Code de départ : il n'a tourné que sur des données fabriquées par ses propres tests, jamais sur un vrai corpus ni sur un vrai jeu de référence.
 * Il vérifie que les copies contiennent les mêmes octets ; les placer sur des supports différents revient au propriétaire.
-* Le réducteur de cas et les tests d'invariants ne sont pas écrits.
+* Les tests d'invariants ne sont pas écrits, et le réducteur de cas n'a tourné que sur des cas faits par ses propres tests.
 
 **Prochaine étape**
 
