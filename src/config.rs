@@ -36,6 +36,8 @@ pub struct Config {
     pub corpus_head_bytes: usize,
     /// The most questions a reduction of a failing case may ask (each one runs the check of the caller).
     pub reduce_max_tests: usize,
+    /// The most seconds the program of `reduce` may run for one question.
+    pub reduce_timeout_seconds: u64,
     /// Anonymising a case replaces its numbers too, so that no recognisable geometry leaves the machine (off: the numbers stay).
     pub anonymise_numbers: bool,
 }
@@ -56,6 +58,7 @@ impl Default for Config {
             corpus_head_bytes: 4096,
             reduce_max_tests: 10_000,
             anonymise_numbers: true,
+            reduce_timeout_seconds: 60,
         }
     }
 }
@@ -139,6 +142,13 @@ impl Config {
                 "reduce_max_tests" => {
                     config.reduce_max_tests =
                         value.parse().ok().filter(|n| *n >= 1).ok_or_else(bad)?
+                }
+                "reduce_timeout_seconds" => {
+                    config.reduce_timeout_seconds = value
+                        .parse()
+                        .ok()
+                        .filter(|n| (1..=3600).contains(n))
+                        .ok_or_else(bad)?
                 }
                 "anonymise_numbers" => {
                     config.anonymise_numbers = parse_bool(value).ok_or_else(bad)?

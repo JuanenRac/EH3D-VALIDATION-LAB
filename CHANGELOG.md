@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `rebuild` makes a new clean copy of a golden set from the intact files of damaged copies, which are only read; the new folder must not exist, every file written is read back, and when one file has no intact copy nothing is written (exit 1).
+- `reduce` cuts the lines of a failing case down to the ones that keep the failure, asking a program that the person names (exit 1: it still fails, 0: it does not; `{}` stands for the file of the case). Any other ending, a program that cannot be run or one that takes longer than `reduce_timeout_seconds` (60 by default) stops the reduction with an error. No real project has been reduced.
+- `gate-report` writes the result of the gate as a document in the eight languages of the suite with `--lang` (en, es, de, fr, it, ja, zh, pt of Portugal), with hashes only. The translations have not been reviewed by a native speaker.
+
 ## [0.0.9] - Shared command kit, one lint block and refreshed documents
 
 ### Changed

@@ -9,17 +9,21 @@
 //! Exit codes: 0 everything is as expected, 1 a check failed (a copy differs, the gate dropped), 2 the input or the arguments are unusable.
 
 use crate::classify::parse_results;
+use crate::command;
 use crate::config::Config;
 use crate::corpus;
 use crate::error::LabError;
-use crate::gate::{evaluate, Baseline};
+use crate::gate::{evaluate, Baseline, GateReport};
+use crate::gate_report;
 use crate::hash::opaque_id;
 use crate::manifest::{Manifest, MANIFEST_NAME};
 use crate::oracle;
+use crate::rebuild::rebuild;
 use crate::reduce;
 use crate::verify::{verify_copies, EntryStatus};
 use eh3d_cli_kit::out::CheckedOut;
 use eh3d_cli_kit::text::one_line;
+use eh3d_i18n::Lang;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
@@ -31,9 +35,16 @@ eh3d-validation-lab [--config FILE] <command>
                                           check redundant copies against a manifest
   baseline <results.tsv>                  print the baseline of a run
   gate <baseline.json> <results.tsv>      compare a run with a baseline
+  gate-report [--lang CODE] <baseline.json> <results.tsv>
+                                          the same comparison as a document (--lang: en, es, de, fr, it, ja, zh or pt; English when it is not given)
   corpus-inventory <dir>                  count the design files of a folder by level and by family and version
   oracle <golden.tsv> <observed.tsv>      compare what the tool says with the golden file; prints a results file for `baseline` and `gate`
   corpus-copy <dir> <target>              make a checked working copy of the design files, with a SHA256SUMS
+  rebuild <manifest> <new-dir> <copy-dir>...
+                                          make a new clean copy from the intact files of damaged copies; the new folder must not exist, and nothing is
+                                          written (exit 1) when a file has no intact copy
+  reduce <case> <program> [<args>...]     cut the lines of a failing case down to the ones that keep the failure, asking the program: exit 1 it still
+                                          fails, 0 it does not; {} stands for the file of the case (else it is the last argument). Only that program runs.
   anonymise <input> [<keep-words> [<names>]]
                                           print the text with every word and number replaced by a neutral one, except the words of the keep list
                                           (one per line, the words that make up the format); with a list of names that must not leave, it
@@ -204,28 +215,113 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Failure> {
             let _ = writeln!(out, "{json}");
             Ok(0)
         }
-        ("gate", [baseline, results]) => {
-            let baseline = Baseline::from_json(
-                &read_text(Path::new(baseline), config.max_results_bytes)?,
+        ("gate", [baseline, results]) => match judge(baseline, results, &config, out)? {
+            Some(report) => {
+                let _ = writeln!(out, "{}", report.to_json()?);
+                Ok(i32::from(!report.passed))
+            }
+            None => Ok(1),
+        },
+        ("gate-report", rest) => {
+            let (lang, files) = match rest {
+                [flag, code, files @ ..] if flag == "--lang" => {
+                    let lang = Lang::ALL.into_iter().find(|l| l.code() == code.as_str());
+                    (lang.ok_or(Failure::Usage)?, files)
+                }
+                files => (Lang::En, files),
+            };
+            let [baseline, results] = files else {
+                return Err(Failure::Usage);
+            };
+            match judge(baseline, results, &config, out)? {
+                Some(report) => {
+                    let _ = write!(out, "{}", gate_report::render(&report, lang));
+                    Ok(i32::from(!report.passed))
+                }
+                None => Ok(1),
+            }
+        }
+        ("rebuild", [manifest, target, first, others @ ..]) => {
+            let manifest = Manifest::parse(
+                &read_text(Path::new(manifest), config.max_manifest_bytes)?,
                 &config,
             )?;
-            let results = parse_results(
-                &read_text(Path::new(results), config.max_results_bytes)?,
-                &config,
-            )?;
-            if baseline.cases.is_empty() {
+            if manifest.is_empty() {
                 let _ = writeln!(
                     out,
-                    "# refused: the baseline has no cases, so every run would pass it"
+                    "# refused: the manifest lists no file, so there is nothing to rebuild"
                 );
                 return Ok(1);
             }
-            let report = evaluate(&baseline, &results, &config);
-            let _ = writeln!(out, "{}", report.to_json()?);
-            Ok(if report.passed { 0 } else { 1 })
+            let copies: Vec<PathBuf> = std::iter::once(first)
+                .chain(others)
+                .map(PathBuf::from)
+                .collect();
+            let done = rebuild(&manifest, &copies, Path::new(target), &config)?;
+            for (index, taken) in done.taken.iter().enumerate() {
+                let _ = writeln!(out, "copy {}: {taken} files taken", index + 1);
+            }
+            for path in &done.lost {
+                let _ = writeln!(
+                    out,
+                    "  no intact copy of {}",
+                    opaque_id(&config.report_salt, path)
+                );
+            }
+            let _ = writeln!(out, "# written {} lost {}", done.written, done.lost.len());
+            Ok(i32::from(!done.lost.is_empty()))
+        }
+        ("reduce", [case, program, args @ ..]) => {
+            let input = Path::new(case);
+            let text = read_text(input, config.max_results_bytes)?;
+            let extension = input
+                .extension()
+                .and_then(|e| e.to_str())
+                .map(|e| format!(".{e}"))
+                .unwrap_or_default();
+            let done = command::reduce_lines(&text, &extension, program, args, &config)?;
+            for line in &done.items {
+                let _ = writeln!(out, "{line}");
+            }
+            eprintln!(
+                "# {} lines left after {} questions{}",
+                done.items.len(),
+                done.tests,
+                if done.exhausted {
+                    "; the limit of questions was reached, so it may still be reducible"
+                } else {
+                    ""
+                }
+            );
+            Ok(0)
         }
         _ => Err(Failure::Usage),
     }
+}
+
+/// Read a baseline and a run and compare them; `None` when the baseline has no cases, which is said and is not a pass.
+fn judge(
+    baseline: &str,
+    results: &str,
+    config: &Config,
+    out: &mut dyn Write,
+) -> Result<Option<GateReport>, Failure> {
+    let baseline = Baseline::from_json(
+        &read_text(Path::new(baseline), config.max_results_bytes)?,
+        config,
+    )?;
+    let results = parse_results(
+        &read_text(Path::new(results), config.max_results_bytes)?,
+        config,
+    )?;
+    if baseline.cases.is_empty() {
+        let _ = writeln!(
+            out,
+            "# refused: the baseline has no cases, so every run would pass it"
+        );
+        return Ok(None);
+    }
+    Ok(Some(evaluate(&baseline, &results, config)))
 }
 
 /// The names of the cases appear in the reports only as hashes; with an empty salt anybody can hash a guessed name and compare.

@@ -13,6 +13,7 @@ The test environment of the PHOENIX family: a corpus of reference cases with exp
 * Compares a run with a baseline through a gate: a lower rate fails and names the new failures, rates are compared as exact fractions, dropping failing cases to raise the rate is caught, and a case that used to pass and fails now, or is missing, fails the gate (both can be switched off).
 * Compares what a tool says with a golden file check by check (`oracle`), and writes the results file that the gate reads; a difference needs a class given by the person who looked at it.
 * Counts the design files of a folder by level and by family and version (`corpus-inventory`) and makes a checked working copy of them (`corpus-copy`); the originals are only read.
+* Makes a new clean copy from the intact files of damaged copies (`rebuild`), cuts a failing case down by asking a program that the person names (`reduce`) and writes the result of the gate as a document in the eight languages of the suite (`gate-report`).
 * Hides the names of the cases in its reports (an opaque identifier with a salt) and runs a simulated laboratory that fails on purpose.
 
 ## What it will not do

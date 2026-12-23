@@ -13,3 +13,5 @@ Basic model. A row is a result only where its state says so; the others are plan
 | Power loss or forced close during a save | atomic write: temporary file, then rename; old file never deleted first | interruption tests at controlled points | planned | not assessed: nothing is implemented |
 
 Minimum negative tests once there is code: hostile files and resource limits; secrets absent from logs, errors and reports; pinned dependencies and licence review before publishing. Report a vulnerability privately as described in SECURITY.md, without attaching private designs.
+
+`reduce` runs the program that the person writes on the command line, with the file of the case in a new temporary file that is removed afterwards. Nothing found in a case is ever run, the output of the program is thrown away and a question that takes too long stops the reduction. The case is written unchanged to that temporary file, so a private case is reduced only on the machine of its owner.

@@ -3,7 +3,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-//! The anonymisation of a case through the command line, and the settings of the reduction.
+//! The anonymisation and the reduction of a case through the command line, the settings of the reduction, and the new commands on golden sets.
 
 use eh3d_validation_lab::cli::run;
 use eh3d_validation_lab::config::Config;
@@ -124,4 +124,93 @@ fn the_example_settings_file_holds_the_defaults_of_the_reduction() {
     let text = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/config/lab.cfg"));
     let c = Config::parse(text).unwrap();
     assert_eq!(c, Config::default());
+}
+
+/// The program that answers: `anonymise` of this same tool exits 1 when a name that must not leave is still in the file, here because the keep list holds it.
+const PROGRAM: &str = env!("CARGO_BIN_EXE_eh3d-validation-lab");
+
+#[test]
+fn a_case_is_cut_down_to_the_lines_that_keep_the_failure() {
+    let work = tempfile::tempdir().unwrap();
+    let case = put(
+        work.path(),
+        "case.txt",
+        "alpha\nbeta\ngamma\nBOOM\ndelta\nepsilon\n",
+    );
+    let boom = put(work.path(), "boom.txt", "BOOM\n");
+    let (code, out, err) = call(&["reduce", &case, PROGRAM, "anonymise", "{}", &boom, &boom]);
+    assert_eq!((code, out.as_str()), (0, "BOOM\n"), "{err}");
+}
+
+#[test]
+fn a_case_that_does_not_fail_or_a_program_that_gives_no_answer_is_an_error() {
+    let work = tempfile::tempdir().unwrap();
+    let case = put(work.path(), "case.txt", "alpha\nbeta\n");
+    let boom = put(work.path(), "boom.txt", "BOOM\n");
+    // the program says that nothing fails
+    let (code, _, err) = call(&["reduce", &case, PROGRAM, "anonymise", "{}", &boom, &boom]);
+    assert_eq!(code, 2);
+    assert!(err.contains("does not fail"), "{err}");
+    // a wrong use of the program ends with 2, which is neither answer
+    let (code, out, err) = call(&["reduce", &case, PROGRAM]);
+    assert_eq!((code, out.as_str()), (2, ""));
+    assert!(err.contains("code 2"), "{err}");
+    let (code, _, err) = call(&["reduce", &case, "no-such-program-here"]);
+    assert_eq!(code, 2);
+    assert!(err.contains("cannot be run"), "{err}");
+    assert_eq!(call(&["reduce", &case]).0, 2);
+}
+
+#[test]
+fn the_time_limit_of_a_question_is_a_setting_within_bounds() {
+    assert_eq!(Config::default().reduce_timeout_seconds, 60);
+    let set = Config::parse("reduce_timeout_seconds = 5\n").unwrap();
+    assert_eq!(set.reduce_timeout_seconds, 5);
+    for bad in ["0", "3601", "x"] {
+        assert!(Config::parse(&format!("reduce_timeout_seconds = {bad}\n")).is_err());
+    }
+}
+
+#[test]
+fn gate_report_and_rebuild_work_from_the_command_line() {
+    let work = tempfile::tempdir().unwrap();
+    let results = put(work.path(), "r.tsv", "case-one\tL1\tpass\n");
+    let (code, baseline, _) = call(&["baseline", &results]);
+    assert_eq!(code, 0);
+    let baseline = put(work.path(), "b.json", &baseline);
+    let (code, text, _) = call(&["gate-report", "--lang", "de", &baseline, &results]);
+    assert_eq!(code, 0, "{text}");
+    assert!(text.starts_with("# Regressionsschranke\n"), "{text}");
+    let worse = put(work.path(), "w.tsv", "case-one\tL1\tfail:file-error\n");
+    assert_eq!(call(&["gate-report", &baseline, &worse]).0, 1);
+    assert_eq!(
+        call(&["gate-report", "--lang", "xx", &baseline, &worse]).0,
+        2
+    );
+    assert_eq!(call(&["gate-report", &baseline]).0, 2);
+
+    let copy = work.path().join("copy");
+    fs::create_dir_all(&copy).unwrap();
+    fs::write(copy.join("a.txt"), b"a").unwrap();
+    let (_, sums, _) = call(&["manifest", copy.to_str().unwrap()]);
+    let sums = put(work.path(), "SHA256SUMS", &sums);
+    let new = work.path().join("new");
+    let (code, text, err) = call(&[
+        "rebuild",
+        &sums,
+        new.to_str().unwrap(),
+        copy.to_str().unwrap(),
+    ]);
+    assert_eq!(code, 0, "{text}{err}");
+    assert!(text.contains("# written 1 lost 0"), "{text}");
+    fs::write(copy.join("a.txt"), b"z").unwrap();
+    let again = work.path().join("again");
+    let (code, text, _) = call(&[
+        "rebuild",
+        &sums,
+        again.to_str().unwrap(),
+        copy.to_str().unwrap(),
+    ]);
+    assert_eq!(code, 1, "{text}");
+    assert!(!text.contains("a.txt") && !again.exists(), "{text}");
 }

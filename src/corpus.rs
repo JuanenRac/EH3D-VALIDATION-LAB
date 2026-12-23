@@ -348,7 +348,7 @@ pub struct CopyReport {
 }
 
 /// The real path a folder has or would have: the nearest folder that exists, resolved, with the rest of the name put back.
-fn resolve(path: &Path) -> Result<PathBuf, LabError> {
+pub(crate) fn resolve(path: &Path) -> Result<PathBuf, LabError> {
     let absolute = if path.is_absolute() {
         path.to_path_buf()
     } else {

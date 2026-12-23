@@ -133,6 +133,7 @@ name = "eh3d-validation-lab"
 version = "0.0.9"
 dependencies = [
  "eh3d-cli-kit",
+ "eh3d-i18n",
  "eh3d-safepath",
  "serde",
  "serde_json",

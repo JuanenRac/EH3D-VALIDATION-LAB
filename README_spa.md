@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Rust%20%2B%20Python-blue.svg" alt="Rust and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-251-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-259-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Comprobación de honestidad - lo que se ejecuta hoy:** una pequeña biblioteca de Rust con línea de comandos que escribe y verifica el manifiesto de sumas de control de un juego dorado contra copias redundantes, lee ficheros de resultados en los que todo fallo debe llevar una clase, y compara una ejecución con una línea base mediante una puerta. Tiene 248 pruebas propias y pasan en un ordenador. Solo se ha usado con datos creados por sus propias pruebas: nunca con un corpus real ni con un juego dorado real. No lee ningún archivo de diseño, no ejecuta ninguna herramienta de referencia y todavía no recoge por sí mismo la salida de ninguna herramienta de diseño. La comparación con archivos dorados (`oracle`) compara, comprobación a comprobación, los valores escritos en un archivo dorado y en un archivo observado. Las pruebas de invariantes no existen, y el reductor de casos (una función de la biblioteca) y `anonymise` solo se han ejecutado con casos hechos por sus propias pruebas.
+**Comprobación de honestidad - lo que se ejecuta hoy:** una pequeña biblioteca de Rust con línea de comandos que escribe y verifica el manifiesto de sumas de control de un juego dorado contra copias redundantes, lee ficheros de resultados en los que todo fallo debe llevar una clase, y compara una ejecución con una línea base mediante una puerta. Tiene 256 pruebas propias y pasan en un ordenador. Solo se ha usado con datos creados por sus propias pruebas: nunca con un corpus real ni con un juego dorado real. No lee ningún archivo de diseño, no ejecuta ninguna herramienta de referencia y todavía no recoge por sí mismo la salida de ninguna herramienta de diseño. La comparación con archivos dorados (`oracle`) compara, comprobación a comprobación, los valores escritos en un archivo dorado y en un archivo observado. Las pruebas de invariantes no existen, y el reductor de casos (`reduce`) y `anonymise` solo se han ejecutado con casos hechos por sus propias pruebas. También puede hacer una copia nueva y limpia con los ficheros intactos de copias dañadas (`rebuild`) y escribir el resultado de la puerta como documento en los ocho idiomas de la suite (`gate-report --lang`).
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versión | `0.0.9` |
 | Madurez | Andamiaje |
-| Pruebas | 251 |
+| Pruebas | 259 |
 | Pila tecnológica | Rust, Python 3.10+ |
 | En hardware real | Aún no se ha ejecutado en hardware |
 
@@ -52,14 +52,14 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 3 pruebas de la base se ejecutan en el CI y pasan. |
-| Pruebas | 🟡 | Las 248 pruebas del código Rust y las 3 de la base pasan en un ordenador. Usan solo datos creados por las propias pruebas; ninguna se ha ejecutado con un corpus real. Incluyen un conjunto de referencia simulado cuyas copias fallan a propósito (un bit cambiado, un archivo ausente, un archivo de más, una carpeta en lugar de un archivo) y una herramienta simulada que empeora, pierde casos o devuelve resultados cortados. |
+| Pruebas | 🟡 | Las 256 pruebas del código Rust y las 3 de la base pasan en un ordenador. Usan solo datos creados por las propias pruebas; ninguna se ha ejecutado con un corpus real. Incluyen un conjunto de referencia simulado cuyas copias fallan a propósito (un bit cambiado, un archivo ausente, un archivo de más, una carpeta en lugar de un archivo) y una herramienta simulada que empeora, pierde casos o devuelve resultados cortados. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Función planificada | 🟠 | Escrito: manifiestos de juegos dorados, verificación de copias, resultados clasificados, la comparación con archivos dorados y la puerta. Sin escribir: las pruebas de invariantes y la reducción de un proyecto real, que espera a los lectores de la herramienta de diseño. |
-| Requisitos | 🟠 | De los 49 requisitos, 42 están implementados, 5 en prototipo y 2 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
+| Requisitos | 🟠 | De los 54 requisitos, 47 están implementados, 5 en prototipo y 2 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
 
 ## 🎯 Resumen
 
-* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana. Escriben y verifican el manifiesto `SHA256SUMS` de un juego dorado contra copias redundantes, leen ficheros de resultados donde todo fallo lleva una de tres clases, y comparan una ejecución con una línea base: la tasa medida de cada nivel no puede bajar. Los informes muestran solo hashes, niveles, clases y recuentos. La orden `oracle` compara, comprobación a comprobación, un archivo observado con un archivo dorado y escribe el fichero de resultados. También anonimiza un caso (`anonymise`): cada palabra y número se sustituye por uno neutro salvo las palabras de una lista de conservación, y con una lista de nombres que no deben salir no imprime nada si alguno sigue ahí; la reducción de un caso que falla a uno pequeño (depuración por delta) está en la biblioteca y espera a que una comprobación pregunte.
+* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana. Escriben y verifican el manifiesto `SHA256SUMS` de un juego dorado contra copias redundantes, leen ficheros de resultados donde todo fallo lleva una de tres clases, y comparan una ejecución con una línea base: la tasa medida de cada nivel no puede bajar. Los informes muestran solo hashes, niveles, clases y recuentos. La orden `oracle` compara, comprobación a comprobación, un archivo observado con un archivo dorado y escribe el fichero de resultados. También anonimiza un caso (`anonymise`): cada palabra y número se sustituye por uno neutro salvo las palabras de una lista de conservación, y con una lista de nombres que no deben salir no imprime nada si alguno sigue ahí; la reducción de un caso que falla a uno pequeño (depuración por delta) es la orden `reduce`, que pregunta a un programa que la persona nombra.
 * **Planificado:** los lectores de la herramienta de diseño que dicen si un caso sigue fallando, las pruebas con nombre de los invariantes del modelo de diseño y, cuando proceda, un tipo de tarea del servidor. Nada de esto existe todavía.
 
 ## 🧩 Papel en EH3D
@@ -90,7 +90,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Pruebas
 
-El código tiene 248 pruebas (`cargo test`) y la base tiene 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
+El código tiene 256 pruebas (`cargo test`) y la base tiene 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
 
 ## 🏗️ Compilación y publicación
 

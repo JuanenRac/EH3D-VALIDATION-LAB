@@ -2,7 +2,7 @@
   "repo": "EH3D-VALIDATION-LAB",
   "ecosystem": "eh3d",
   "tagline": "Manifests of golden sets, classified results and a gate that a measured rate never drops.",
-  "description": "EH3D-VALIDATION-LAB is the test environment of the PHOENIX family. Today it holds a library and a command line that write and verify the manifest of a golden set against redundant copies, read results in which every failure carries a class, and compare a run with a baseline. It has only run on data made by its own tests; the comparison with golden files is not written.",
+  "description": "EH3D-VALIDATION-LAB is the test environment of the PHOENIX family. Today it holds a library and a command line that write and verify the manifest of a golden set against redundant copies, read results in which every failure carries a class, and compare a run with a baseline. It has only run on data made by its own tests; the comparison with golden files is not written. It can rebuild a clean copy from damaged ones, reduce a failing case by asking a program the person names and write the gate as a document.",
   "columns": [
     "WHO USES IT",
     "THIS REPOSITORY",

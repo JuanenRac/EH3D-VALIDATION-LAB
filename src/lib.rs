@@ -14,13 +14,16 @@
 
 pub mod classify;
 pub mod cli;
+pub mod command;
 pub mod config;
 pub mod corpus;
 pub mod error;
 pub mod gate;
+pub mod gate_report;
 pub mod hash;
 pub mod manifest;
 pub mod oracle;
+pub mod rebuild;
 pub mod reduce;
 pub mod verify;
 

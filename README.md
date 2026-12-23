@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Rust%20%2B%20Python-blue.svg" alt="Rust and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-251-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-259-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.0.9-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Honesty check - what actually runs today:** a small Rust library and command line that write and verify the checksum manifest of a golden set against redundant copies, read results files in which every failure must carry a class, and compare a run with a baseline through a gate. It has 248 tests of its own and they pass on a computer. It has only been used on data made by its own tests: never on a real corpus or a real golden set. It reads no design file, runs no reference tool and takes no output from a design tool by itself yet. The comparison with golden files (`oracle`) compares, check by check, the values written in a golden file and in an observed file. The invariant tests do not exist, and the case reducer (a function of the library) and `anonymise` have only run on cases made by its own tests.
+**Honesty check - what actually runs today:** a small Rust library and command line that write and verify the checksum manifest of a golden set against redundant copies, read results files in which every failure must carry a class, and compare a run with a baseline through a gate. It has 256 tests of its own and they pass on a computer. It has only been used on data made by its own tests: never on a real corpus or a real golden set. It reads no design file, runs no reference tool and takes no output from a design tool by itself yet. The comparison with golden files (`oracle`) compares, check by check, the values written in a golden file and in an observed file. The invariant tests do not exist, and the case reducer (`reduce`) and `anonymise` have only run on cases made by its own tests. It can also make a new clean copy from the intact files of damaged copies (`rebuild`) and write the result of the gate as a document in the eight languages of the suite (`gate-report --lang`).
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.0.9` |
 | Maturity | Scaffolding |
-| Tests | 251 |
+| Tests | 259 |
 | Stack | Rust, Python 3.10+ |
 | On real hardware | Not run on hardware yet |
 
@@ -52,14 +52,14 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the pictures and the 3 tests of the base run in CI and pass. |
-| Tests | 🟡 | The 248 tests of the Rust code and the 3 of the base pass on a computer. They use only data made by the tests themselves; none has run on a real corpus. They include a simulated golden set whose copies fail on purpose (a bit changed, a file gone, an extra file, a folder in place of a file) and a simulated tool that gets worse, loses cases or returns cut results. |
+| Tests | 🟡 | The 256 tests of the Rust code and the 3 of the base pass on a computer. They use only data made by the tests themselves; none has run on a real corpus. They include a simulated golden set whose copies fail on purpose (a bit changed, a file gone, an extra file, a folder in place of a file) and a simulated tool that gets worse, loses cases or returns cut results. |
 | Real hardware | 🟠 | Not run on any machine or board: nothing here has been tried on hardware. |
 | Planned function | 🟠 | Written: manifests of golden sets, verification of copies, classified results, the comparison with golden files and the gate. Not written: the invariant tests and the reduction of a real project, which waits for the readers of the design tool. |
-| Requirements | 🟠 | Of the 49 requirements, 42 are implemented, 5 are at prototype and 2 are planned; none is validated, and everything has only run on data made by the tests. |
+| Requirements | 🟠 | Of the 54 requirements, 47 are implemented, 5 are at prototype and 2 are planned; none is validated, and everything has only run on data made by the tests. |
 
 ## 🎯 Overview
 
-* **What exists:** a library and a command line, without a window. They write and verify the `SHA256SUMS` manifest of a golden set against redundant copies, read results files where every failure carries one of three classes, and compare a run with a baseline: the measured rate of each level must not drop. The `oracle` command compares an observed file with a golden file, check by check, and writes the results file. Reports show only hashes, levels, classes and counts. It also anonymises a case (`anonymise`): every word and number is replaced by a neutral one except the words of a keep list, and with a list of names that must not leave it prints nothing when one is still there; the reduction of a failing case to a small one (delta debugging) is in the library and waits for a check to ask.
+* **What exists:** a library and a command line, without a window. They write and verify the `SHA256SUMS` manifest of a golden set against redundant copies, read results files where every failure carries one of three classes, and compare a run with a baseline: the measured rate of each level must not drop. The `oracle` command compares an observed file with a golden file, check by check, and writes the results file. Reports show only hashes, levels, classes and counts. It also anonymises a case (`anonymise`): every word and number is replaced by a neutral one except the words of a keep list, and with a list of names that must not leave it prints nothing when one is still there; the reduction of a failing case to a small one (delta debugging) is the `reduce` command, which asks a program that the person names.
 * **Planned:** the readers of the design tool that say whether a case still fails, the named tests for the invariants of the design model and, when it applies, a kind of server task. None of this exists yet.
 
 ## 🧩 Role in EH3D
@@ -90,7 +90,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Testing
 
-The code has 248 tests (`cargo test`) and the base has 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); all pass on a computer. The CI runs the repository check, the check of the pictures, the tests of the base and, for the Rust code, the format check, clippy with warnings as errors and the tests on Linux and Windows.
+The code has 256 tests (`cargo test`) and the base has 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); all pass on a computer. The CI runs the repository check, the check of the pictures, the tests of the base and, for the Rust code, the format check, clippy with warnings as errors and the tests on Linux and Windows.
 
 ## 🏗️ Build & Release
 
