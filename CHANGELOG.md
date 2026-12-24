@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.0] - The flow between the five traceability programs
+
 ### Added
 
 - **`observed`:** the figures of a study of the design explorer as an observed file that `oracle` reads.
