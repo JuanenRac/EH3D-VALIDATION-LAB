@@ -92,6 +92,10 @@ pub fn run(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
 
 /// The command line itself; what it prints goes through [`CheckedOut`].
 fn run_unchecked(args: &[String], out: &mut dyn Write, err: &mut dyn Write) -> i32 {
+    if args.iter().any(|a| a == "--help" || a == "-h") {
+        let _ = out.write_all(USAGE.as_bytes());
+        return 0;
+    }
     match dispatch(args, out) {
         Ok(code) => code,
         Err(Failure::Usage) => {
@@ -793,6 +797,12 @@ mod output_and_input_tests {
 
     #[test]
     fn a_result_that_cannot_be_written_ends_with_the_exit_code_2() {
+        // --help and -h are not a wrong use: the usage goes to the normal output
+        for flag in ["--help", "-h"] {
+            let (mut out, mut err) = (Vec::new(), Vec::new());
+            assert_eq!(run(&[flag.to_string()], &mut out, &mut err), 0, "{flag}");
+            assert!(!out.is_empty() && err.is_empty(), "{flag}");
+        }
         // whatever the command prints, nothing of it can be written: the exit is never 0 or 1 with a result cut short
         let mut err = Vec::new();
         let code = run(
