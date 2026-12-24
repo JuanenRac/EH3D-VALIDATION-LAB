@@ -1,0 +1,45 @@
+{
+  "criteria": {
+    "errors": "min",
+    "undecided": "min",
+    "warnings": "min"
+  },
+  "candidates": [
+    {
+      "name": "r1",
+      "parameters": {},
+      "metrics": {
+        "errors": {
+          "value": 1.0,
+          "source": "eh3d-design-verifier report b3a12074773caaa3"
+        },
+        "undecided": {
+          "value": 0.0,
+          "source": "eh3d-design-verifier report b3a12074773caaa3"
+        },
+        "warnings": {
+          "value": 1.0,
+          "source": "eh3d-design-verifier report b3a12074773caaa3"
+        }
+      }
+    },
+    {
+      "name": "r2",
+      "parameters": {},
+      "metrics": {
+        "errors": {
+          "value": 0.0,
+          "source": "eh3d-design-verifier report 47943575e374055a"
+        },
+        "undecided": {
+          "value": 0.0,
+          "source": "eh3d-design-verifier report 47943575e374055a"
+        },
+        "warnings": {
+          "value": 1.0,
+          "source": "eh3d-design-verifier report 47943575e374055a"
+        }
+      }
+    }
+  ]
+}

@@ -166,6 +166,75 @@ fn line_of(lines: &[Line], wanted: &Line) -> usize {
         .map_or(0, |index| index + 1)
 }
 
+/// What is read of a study of EH3D-DESIGN-EXPLORER: each alternative is a case and each of its figures a check.
+#[derive(serde::Deserialize)]
+struct Study {
+    candidates: Vec<Candidate>,
+}
+
+#[derive(serde::Deserialize)]
+struct Candidate {
+    name: String,
+    #[serde(default)]
+    metrics: BTreeMap<String, Figure>,
+}
+
+#[derive(serde::Deserialize)]
+struct Figure {
+    value: f64,
+}
+
+/// The observed file of the figures of a study, at one level: `name<TAB>L<n>:<criterion><TAB>value`, the alternatives in the order of the study.
+pub fn observed_of_study(text: &str, level: Level, config: &Config) -> Result<String, LabError> {
+    if text.len() as u64 > config.max_results_bytes {
+        return Err(LabError::TooLarge {
+            what: "study bytes",
+        });
+    }
+    let bad = |message: &str| LabError::Study(message.into());
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
+    if !text.trim_start().starts_with('{') {
+        return Err(bad("a JSON object was expected"));
+    }
+    let study: Study = serde_json::from_str(text).map_err(|e| LabError::Study(e.to_string()))?;
+    let plain = |name: &str| {
+        !name.is_empty()
+            && !name.starts_with('#')
+            && !name
+                .chars()
+                .any(|c| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}'))
+    };
+    let mut names = BTreeSet::new();
+    let mut out = String::new();
+    let mut lines = 0usize;
+    for candidate in &study.candidates {
+        if !plain(&candidate.name) || !names.insert(candidate.name.as_str()) {
+            return Err(bad(
+                "every alternative needs its own name, on one line and not starting with #",
+            ));
+        }
+        for (criterion, figure) in &candidate.metrics {
+            if !plain(criterion) {
+                return Err(bad("a criterion needs a name on one line"));
+            }
+            lines += 1;
+            if lines > config.max_entries {
+                return Err(LabError::TooLarge {
+                    what: "oracle lines",
+                });
+            }
+            out.push_str(&format!(
+                "{}\t{level}:{criterion}\t{}\n",
+                candidate.name, figure.value
+            ));
+        }
+    }
+    if out.is_empty() {
+        return Err(bad("the study has no figure"));
+    }
+    Ok(out)
+}
+
 /// The results as the text that `parse_results` reads back (`case<TAB>level<TAB>pass|fail:<class>`), one line per case and level.
 pub fn render_results(results: &[CaseResult]) -> String {
     let mut text = String::new();

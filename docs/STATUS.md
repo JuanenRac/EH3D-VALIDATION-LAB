@@ -6,7 +6,7 @@ EH3D-VALIDATION-LAB is early code on a computer: a Rust library and a command li
 
 ## Capabilities
 
-The official state of each capability is in `REQUIREMENTS.md`. The register has 54 requirements: 47 implemented, 5 prototype, 2 planned and 0 validated. By progress: 47 done, 5 partial, 1 pending and 1 blocked. This page never states a state that `REQUIREMENTS.md` does not.
+The official state of each capability is in `REQUIREMENTS.md`. The register has 56 requirements: 49 implemented, 5 prototype, 2 planned and 0 validated. By progress: 49 done, 5 partial, 1 pending and 1 blocked. This page never states a state that `REQUIREMENTS.md` does not.
 
 ## Open questions
 
