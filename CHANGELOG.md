@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`--help` and `-h` print the usage and end with 0 (fix).** They printed it on the error output as a wrong use (exit code 2), although the convention of the suite says that `--help` ends with 0.
+
 ### Added
 
 - `rebuild` makes a new clean copy of a golden set from the intact files of damaged copies, which are only read; the new folder must not exist, every file written is read back, and when one file has no intact copy nothing is written (exit 1).
