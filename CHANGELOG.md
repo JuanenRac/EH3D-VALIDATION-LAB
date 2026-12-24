@@ -21,6 +21,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The documents follow the flow between the programs:** the eight README files, the documents in `docs/` and the repository tree state what the repository does now, with the current numbers of tests and requirements.
 - **One word for one thing in the translations:** Spanish says "archivo" (it said "fichero" in places); Chinese says "机器" for the machine. The term the suite already used most was taken; no native speaker reviewed it.
 
 ## [0.0.9] - Shared command kit, one lint block and refreshed documents

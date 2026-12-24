@@ -90,6 +90,19 @@
           }
         },
         {
+          "name": "SUITE_FLOW.md",
+          "desc": {
+            "en": "one example project through five programs",
+            "es": "un proyecto de ejemplo a través de cinco programas",
+            "de": "ein Beispielprojekt durch fünf Programme",
+            "fr": "un projet d'exemple à travers cinq programmes",
+            "it": "un progetto di esempio attraverso cinque programmi",
+            "ja": "5 つのプログラムを通る 1 つの例",
+            "zh": "一个示例项目经过五个程序",
+            "pt": "um projeto de exemplo através de cinco programas"
+          }
+        },
+        {
           "desc": {
             "en": "the accepted decision records",
             "es": "los registros de decisiones aceptadas",
@@ -171,14 +184,14 @@
         {
           "name": "tests/",
           "desc": {
-            "en": "the check that keeps the register of requirements true",
-            "es": "la prueba que mantiene verdadero el registro de requisitos",
-            "de": "der Test, der das Anforderungsregister wahr hält",
-            "fr": "le test qui garde vrai le registre des exigences",
-            "it": "il test che mantiene vero il registro dei requisiti",
-            "ja": "要件一覧を正しく保つテスト",
-            "zh": "保持需求登记表真实的测试",
-            "pt": "o teste que mantém verdadeiro o registo de requisitos"
+            "en": "tests, among them requirements and the flow",
+            "es": "pruebas, entre ellas requisitos y flujo",
+            "de": "Tests, auch für Anforderungen und Ablauf",
+            "fr": "tests, dont les exigences et le flux",
+            "it": "test, tra cui requisiti e flusso",
+            "ja": "テスト（要件とプログラム間の流れを含む）",
+            "zh": "测试，包括需求和程序间流程",
+            "pt": "testes, entre eles requisitos e fluxo"
           }
         },
         {

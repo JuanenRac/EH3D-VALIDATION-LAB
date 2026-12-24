@@ -26,9 +26,9 @@ The test environment of the PHOENIX family: a corpus of reference cases with exp
 
 ## Where it sits
 
-* **It reads:** a golden set folder and its redundant copies, a SHA256SUMS manifest, results files, baselines, golden and observed files of the oracle, a folder of design files (for the inventory and the copy) and a settings file.
+* **It reads:** a golden set folder and its redundant copies, a SHA256SUMS manifest, results files, baselines, golden and observed files of the oracle, a study of the design explorer, a folder of design files (for the inventory and the copy) and a settings file.
 * **It writes:** a manifest, a baseline, a results file or a checked working copy that the person asks for; it never writes to a golden set or to an original, and a copy never goes inside the original nor over files.
-* **It is read by:** nothing reads it yet: the continuous integration of the family will run its gate once the design tool fills the observed file.
+* **It is read by:** EH3D-PROJECT-PASSPORT records the result of its gate as a file; the continuous integration of the family will run its gate once the design tool fills the observed file.
 * **It depends on:** nothing of the suite at build time; it reads no design file yet.
 
 ## What it never decides
