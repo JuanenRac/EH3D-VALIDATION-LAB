@@ -25,7 +25,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Comprobación de honestidad - lo que se ejecuta hoy:** una pequeña biblioteca de Rust con línea de comandos que escribe y verifica el manifiesto de sumas de control de un juego dorado contra copias redundantes, lee ficheros de resultados en los que todo fallo debe llevar una clase, y compara una ejecución con una línea base mediante una puerta. Tiene 256 pruebas propias y pasan en un ordenador. Solo se ha usado con datos creados por sus propias pruebas: nunca con un corpus real ni con un juego dorado real. No lee ningún archivo de diseño, no ejecuta ninguna herramienta de referencia y todavía no recoge por sí mismo la salida de ninguna herramienta de diseño. La comparación con archivos dorados (`oracle`) compara, comprobación a comprobación, los valores escritos en un archivo dorado y en un archivo observado. Las pruebas de invariantes no existen, y el reductor de casos (`reduce`) y `anonymise` solo se han ejecutado con casos hechos por sus propias pruebas. También puede hacer una copia nueva y limpia con los ficheros intactos de copias dañadas (`rebuild`) y escribir el resultado de la puerta como documento en los ocho idiomas de la suite (`gate-report --lang`).
+**Comprobación de honestidad - lo que se ejecuta hoy:** una pequeña biblioteca de Rust con línea de comandos que escribe y verifica el manifiesto de sumas de control de un juego dorado contra copias redundantes, lee archivos de resultados en los que todo fallo debe llevar una clase, y compara una ejecución con una línea base mediante una puerta. Tiene 256 pruebas propias y pasan en un ordenador. Solo se ha usado con datos creados por sus propias pruebas: nunca con un corpus real ni con un juego dorado real. No lee ningún archivo de diseño, no ejecuta ninguna herramienta de referencia y todavía no recoge por sí mismo la salida de ninguna herramienta de diseño. La comparación con archivos dorados (`oracle`) compara, comprobación a comprobación, los valores escritos en un archivo dorado y en un archivo observado. Las pruebas de invariantes no existen, y el reductor de casos (`reduce`) y `anonymise` solo se han ejecutado con casos hechos por sus propias pruebas. También puede hacer una copia nueva y limpia con los archivos intactos de copias dañadas (`rebuild`) y escribir el resultado de la puerta como documento en los ocho idiomas de la suite (`gate-report --lang`).
 
 ---
 
@@ -59,7 +59,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 
 ## 🎯 Resumen
 
-* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana. Escriben y verifican el manifiesto `SHA256SUMS` de un juego dorado contra copias redundantes, leen ficheros de resultados donde todo fallo lleva una de tres clases, y comparan una ejecución con una línea base: la tasa medida de cada nivel no puede bajar. Los informes muestran solo hashes, niveles, clases y recuentos. La orden `oracle` compara, comprobación a comprobación, un archivo observado con un archivo dorado y escribe el fichero de resultados. También anonimiza un caso (`anonymise`): cada palabra y número se sustituye por uno neutro salvo las palabras de una lista de conservación, y con una lista de nombres que no deben salir no imprime nada si alguno sigue ahí; la reducción de un caso que falla a uno pequeño (depuración por delta) es la orden `reduce`, que pregunta a un programa que la persona nombra.
+* **Lo que existe:** una biblioteca y una línea de comandos, sin ventana. Escriben y verifican el manifiesto `SHA256SUMS` de un juego dorado contra copias redundantes, leen archivos de resultados donde todo fallo lleva una de tres clases, y comparan una ejecución con una línea base: la tasa medida de cada nivel no puede bajar. Los informes muestran solo hashes, niveles, clases y recuentos. La orden `oracle` compara, comprobación a comprobación, un archivo observado con un archivo dorado y escribe el archivo de resultados. También anonimiza un caso (`anonymise`): cada palabra y número se sustituye por uno neutro salvo las palabras de una lista de conservación, y con una lista de nombres que no deben salir no imprime nada si alguno sigue ahí; la reducción de un caso que falla a uno pequeño (depuración por delta) es la orden `reduce`, que pregunta a un programa que la persona nombra.
 * **Planificado:** los lectores de la herramienta de diseño que dicen si un caso sigue fallando, las pruebas con nombre de los invariantes del modelo de diseño y, cuando proceda, un tipo de tarea del servidor. Nada de esto existe todavía.
 
 ## 🧩 Papel en EH3D
@@ -94,7 +94,7 @@ El código tiene 256 pruebas (`cargo test`) y la base tiene 3 (`python -I -m uni
 
 ## 🏗️ Compilación y publicación
 
-La versión vive en el fichero `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). `cargo build --release` compila la biblioteca y el programa `eh3d-validation-lab`; las versiones se publican en GitHub.
+La versión vive en el archivo `VERSION` y en `eh3d.project.json`, y cada versión tiene su entrada en [CHANGELOG.md](CHANGELOG.md). `cargo build --release` compila la biblioteca y el programa `eh3d-validation-lab`; las versiones se publican en GitHub.
 
 ## 📂 Estructura del repositorio
 
@@ -118,7 +118,7 @@ EH3D-VALIDATION-LAB/
 ├── deny.toml                                    política de licencias y avisos de las dependencias
 ├── src/                                         la biblioteca y la línea de comandos
 ├── tests/                                       la prueba que mantiene verdadero el registro de requisitos
-├── config/                                      el fichero de ajustes (todo valor afinado)
+├── config/                                      el archivo de ajustes (todo valor afinado)
 ├── Cargo.toml Cargo.lock                        el paquete de Rust y sus dependencias fijadas
 ├── rust-toolchain.toml                          la toolchain de Rust fijada
 ├── tools/                                       la comprobación del repositorio, sus pruebas y las herramientas de las imágenes

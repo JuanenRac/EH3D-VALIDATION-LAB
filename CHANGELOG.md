@@ -14,6 +14,10 @@ All notable changes to this project are documented here.
 - `reduce` cuts the lines of a failing case down to the ones that keep the failure, asking a program that the person names (exit 1: it still fails, 0: it does not; `{}` stands for the file of the case). Any other ending, a program that cannot be run or one that takes longer than `reduce_timeout_seconds` (60 by default) stops the reduction with an error. No real project has been reduced.
 - `gate-report` writes the result of the gate as a document in the eight languages of the suite with `--lang` (en, es, de, fr, it, ja, zh, pt of Portugal), with hashes only. The translations have not been reviewed by a native speaker.
 
+### Changed
+
+- **One word for one thing in the translations:** Spanish says "archivo" (it said "fichero" in places); Chinese says "机器" for the machine. The term the suite already used most was taken; no native speaker reviewed it.
+
 ## [0.0.9] - Shared command kit, one lint block and refreshed documents
 
 ### Changed
