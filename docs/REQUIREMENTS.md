@@ -2,7 +2,7 @@
 
 This register is the single source of the state of each capability: `STATUS.md` and the README files cite it and never state a state that it does not. A state is one of `planned`, `prototype`, `implemented` and `validated`. `validated` means that a person has run the capability on a real machine and the evidence of the manifest says `bench` or `field`; nothing here is validated, because nothing of this program has been run on a real corpus, a real golden set or a reference tool.
 
-The register has 54 requirements: 47 implemented, 5 prototype, 2 planned and 0 validated. By progress: 47 done, 5 partial, 1 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
+The register has 56 requirements: 49 implemented, 5 prototype, 2 planned and 0 validated. By progress: 49 done, 5 partial, 1 pending and 1 blocked. High coverage is not proof of correctness, so each row says how it is checked: the test that names it, and what it shows.
 
 ## How to read the register
 
@@ -98,3 +98,5 @@ The check is `tests/reqs.rs`: it reads this table, finds each test and fails whe
 | VLAB-052 | `reduce` cuts a failing case down by asking a program that the person names. | implemented | done | host-test | `reduce_cli::a_case_is_cut_down_to_the_lines_that_keep_the_failure` | - |
 | VLAB-053 | A program that gives no answer ends the reduction with an error. | implemented | done | host-test | `reduce_cli::a_case_that_does_not_fail_or_a_program_that_gives_no_answer_is_an_error` | - |
 | VLAB-054 | The result of the gate is written as a document in the eight languages of the suite, without a case name. | implemented | done | host-test | `src/gate_report::the_document_of_a_gate_is_written_in_every_language_without_a_case_name` | - |
+| VLAB-055 | The figures of a study of the design explorer become an observed file for the oracle; a study without figures or with names that would break a line is refused. | implemented | done | host-test | `flow::a_study_that_cannot_be_compared_is_refused` | - |
+| VLAB-056 | The example of the flow between the programs passes the oracle and the gate with the same files. | implemented | done | host-test | `flow::the_study_of_the_explorer_passes_the_oracle_and_the_gate` | - |

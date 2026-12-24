@@ -60,6 +60,9 @@ pub enum LabError {
     /// A directory holds something that is not a plain file or folder, or a name that is not UTF-8.
     #[error("unsupported entry in the golden set (link, device or non-UTF-8 name)")]
     UnsupportedEntry,
+    /// A study of EH3D-DESIGN-EXPLORER that cannot be turned into an observed file.
+    #[error("the study cannot be used: {0}")]
+    Study(String),
     /// A case cannot be reduced.
     #[error("the case cannot be reduced: {0}")]
     Reduce(String),

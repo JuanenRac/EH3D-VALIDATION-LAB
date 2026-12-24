@@ -5,3 +5,6 @@
 *.sh text eol=lf
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# The files of the example of the flow between the programs of the suite, compared byte for byte
+tests/data/flow/** -text

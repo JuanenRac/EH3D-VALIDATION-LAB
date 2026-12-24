@@ -9,6 +9,7 @@
 //! Exit codes: 0 everything is as expected, 1 a check failed (a copy differs, the gate dropped), 2 the input or the arguments are unusable.
 
 use crate::classify::parse_results;
+use crate::classify::Level;
 use crate::command;
 use crate::config::Config;
 use crate::corpus;
@@ -38,6 +39,7 @@ eh3d-validation-lab [--config FILE] <command>
   gate-report [--lang CODE] <baseline.json> <results.tsv>
                                           the same comparison as a document (--lang: en, es, de, fr, it, ja, zh or pt; English when it is not given)
   corpus-inventory <dir>                  count the design files of a folder by level and by family and version
+  observed <level> <study.json>           the figures of a study of the design explorer as an observed file for `oracle`, at one level (L0 to L5)
   oracle <golden.tsv> <observed.tsv>      compare what the tool says with the golden file; prints a results file for `baseline` and `gate`
   corpus-copy <dir> <target>              make a checked working copy of the design files, with a SHA256SUMS
   rebuild <manifest> <new-dir> <copy-dir>...
@@ -181,6 +183,13 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Failure> {
                 return Ok(1);
             }
             let _ = write!(out, "{}", result.text);
+            Ok(0)
+        }
+        ("observed", [level, study]) => {
+            let level = Level::parse(level).ok_or(Failure::Usage)?;
+            let study = read_text(Path::new(study), config.max_results_bytes)?;
+            let text = oracle::observed_of_study(&study, level, &config)?;
+            let _ = write!(out, "{text}");
             Ok(0)
         }
         ("oracle", [golden, observed]) => {

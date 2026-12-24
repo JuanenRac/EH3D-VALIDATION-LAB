@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "levels": [
+    {
+      "level": "L3",
+      "baseline_passed": 2,
+      "baseline_total": 2,
+      "passed": 2,
+      "total": 2,
+      "dropped": false
+    }
+  ],
+  "new_failures": [],
+  "missing": [],
+  "failures_by_class": {}
+}
