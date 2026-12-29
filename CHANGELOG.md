@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- A zizmor check of the GitHub workflows runs on every pull request and push that changes them; it is advice, only findings of high severity or above fail the run.
+
 - **A pass of the corpus commands over a synthetic corpus:** a test builds design files from a seed (XML headers, the legacy binary form and others, with random content) and runs `corpus-inventory`, `corpus-copy`, `verify`, damage and `rebuild` through the command line; it says nothing about the readers of design files, and no real design is read.
 
 ### Fixed
