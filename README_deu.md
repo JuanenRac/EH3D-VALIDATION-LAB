@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Rust%20%2B%20Python-blue.svg" alt="Rust and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-261-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-262-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.0` |
 | Reifegrad | Gerüst |
-| Tests | 261 |
+| Tests | 262 |
 | Technologie-Stack | Rust, Python 3.10+ |
 | Auf echter Hardware | Noch nicht auf Hardware ausgeführt |
 
@@ -52,14 +52,14 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 3 Tests der Basis laufen in der CI und bestehen. |
-| Tests | 🟡 | Die 258 Tests des Rust-Codes und die 3 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen; keiner lief auf einem echten Korpus. Dazu gehören ein simulierter Referenzsatz, dessen Kopien absichtlich Fehler haben (ein geändertes Bit, eine fehlende Datei, eine zusätzliche Datei, ein Ordner statt einer Datei), und ein simuliertes Werkzeug, das schlechter wird, Fälle verliert oder abgeschnittene Ergebnisse liefert. |
+| Tests | 🟡 | Die 259 Tests des Rust-Codes und die 3 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen; keiner lief auf einem echten Korpus. Dazu gehören ein simulierter Referenzsatz, dessen Kopien absichtlich Fehler haben (ein geändertes Bit, eine fehlende Datei, eine zusätzliche Datei, ein Ordner statt einer Datei), und ein simuliertes Werkzeug, das schlechter wird, Fälle verliert oder abgeschnittene Ergebnisse liefert. Ein Test durchläuft alle Korpus-Befehle mit einem synthetischen Korpus aus einem Startwert; keine Datei eines echten Entwurfs wird gelesen. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
 | Geplante Funktion | 🟠 | Geschrieben: Manifeste von Referenzsätzen, Prüfung der Kopien, klassifizierte Ergebnisse, der Vergleich mit Referenzdateien und das Tor. Nicht geschrieben: die Invariantentests und die Reduktion eines echten Projekts, die auf die Leser des Entwurfswerkzeugs wartet. |
-| Anforderungen | 🟠 | Von den 56 Anforderungen sind 49 umgesetzt, 5 im Prototyp und 2 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
+| Anforderungen | 🟠 | Von den 57 Anforderungen sind 50 umgesetzt, 5 im Prototyp und 2 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
 
 ## 🎯 Überblick
 
-* **Was es gibt:** eine Bibliothek und eine Kommandozeile, ohne Fenster. Sie schreiben und prüfen das `SHA258SUMS`-Manifest eines Referenzsatzes gegen redundante Kopien, lesen Ergebnisdateien, in denen jeder Fehler eine von drei Klassen trägt, und vergleichen einen Lauf mit einer Ausgangsbasis: Die gemessene Rate jeder Stufe darf nicht sinken. Berichte zeigen nur Hashes, Stufen, Klassen und Zahlen. Der Befehl `oracle` vergleicht Prüfung für Prüfung eine Datei mit beobachteten Werten mit einer Referenzdatei und schreibt die Ergebnisdatei. Es anonymisiert auch einen Fall (`anonymise`): jedes Wort und jede Zahl wird durch ein neutrales ersetzt, außer den Wörtern einer Behalteliste, und mit einer Liste von Namen, die nicht hinausgehen dürfen, gibt es nichts aus, wenn einer noch vorhanden ist; die Reduktion eines fehlschlagenden Falls auf einen kleinen (Delta-Debugging) ist der Befehl `reduce`, der ein vom Menschen genanntes Programm fragt. `observed` macht aus den Kennzahlen einer Studie des Design-Explorers eine Beobachtungsdatei, die `oracle` liest.
+* **Was es gibt:** eine Bibliothek und eine Kommandozeile, ohne Fenster. Sie schreiben und prüfen das `SHA256SUMS`-Manifest eines Referenzsatzes gegen redundante Kopien, lesen Ergebnisdateien, in denen jeder Fehler eine von drei Klassen trägt, und vergleichen einen Lauf mit einer Ausgangsbasis: Die gemessene Rate jeder Stufe darf nicht sinken. Berichte zeigen nur Hashes, Stufen, Klassen und Zahlen. Der Befehl `oracle` vergleicht Prüfung für Prüfung eine Datei mit beobachteten Werten mit einer Referenzdatei und schreibt die Ergebnisdatei. Es anonymisiert auch einen Fall (`anonymise`): jedes Wort und jede Zahl wird durch ein neutrales ersetzt, außer den Wörtern einer Behalteliste, und mit einer Liste von Namen, die nicht hinausgehen dürfen, gibt es nichts aus, wenn einer noch vorhanden ist; die Reduktion eines fehlschlagenden Falls auf einen kleinen (Delta-Debugging) ist der Befehl `reduce`, der ein vom Menschen genanntes Programm fragt. `observed` macht aus den Kennzahlen einer Studie des Design-Explorers eine Beobachtungsdatei, die `oracle` liest.
 * **Geplant:** die Leser des Entwurfswerkzeugs, die sagen, ob ein Fall noch fehlschlägt, benannte Tests für die Invarianten des Entwurfsmodells und, wo es passt, eine Art Server-Aufgabe. Nichts davon existiert bisher.
 
 ## 🧩 Rolle in EH3D
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Tests
 
-Der Code hat 258 Tests (`cargo test`), die Basis hat 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
+Der Code hat 259 Tests (`cargo test`), die Basis hat 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
 
 ## 🏗️ Build und Veröffentlichung
 
