@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - **A pass of the corpus commands over a synthetic corpus:** a test builds design files from a seed (XML headers, the legacy binary form and others, with random content) and runs `corpus-inventory`, `corpus-copy`, `verify`, damage and `rebuild` through the command line; it says nothing about the readers of design files, and no real design is read.
 
+### Fixed
+
+- **The eight READMEs name the checksum manifest `SHA256SUMS` again (fix):** they named a file that does not exist.
+
 ## [0.1.0] - The flow between the five traceability programs
 
 ### Added
