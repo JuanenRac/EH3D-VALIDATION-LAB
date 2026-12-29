@@ -6,7 +6,7 @@ EH3D-VALIDATION-LAB is early code on a computer: a Rust library and a command li
 
 ## Capabilities
 
-The official state of each capability is in `REQUIREMENTS.md`. The register has 56 requirements: 49 implemented, 5 prototype, 2 planned and 0 validated. By progress: 49 done, 5 partial, 1 pending and 1 blocked. This page never states a state that `REQUIREMENTS.md` does not.
+The official state of each capability is in `REQUIREMENTS.md`. The register has 57 requirements: 50 implemented, 5 prototype, 2 planned and 0 validated. By progress: 50 done, 5 partial, 1 pending and 1 blocked. This page never states a state that `REQUIREMENTS.md` does not.
 
 ## Open questions
 
@@ -20,7 +20,7 @@ The official state of each capability is in `REQUIREMENTS.md`. The register has 
 
 ## Known technical debt and omitted tests
 
-* 258 tests of the Rust code (nine of them keep this register true) and the 3 of the base; the Rust tests build their own folders and results and never touch a real project; `tests/flow.rs` checks the step of this program in the example flow (`SUITE_FLOW.md`).
+* 259 tests of the Rust code (nine of them keep this register true) and the 3 of the base; the Rust tests build their own folders and results and never touch a real project; `tests/flow.rs` checks the step of this program in the example flow (`SUITE_FLOW.md`).
 * Nine of the tests run the simulated laboratory (`src/lib.rs`).
 * Not tested: very large golden sets (millions of files), folders synchronised by a cloud service, copies on removable media that disappear during a run, and links inside a golden set (they are refused, which is tested).
 * `cargo deny` is not run yet.

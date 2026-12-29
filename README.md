@@ -18,7 +18,7 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Rust%20%2B%20Python-blue.svg" alt="Rust and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-261-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-262-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.0` |
 | Maturity | Scaffolding |
-| Tests | 261 |
+| Tests | 262 |
 | Stack | Rust, Python 3.10+ |
 | On real hardware | Not run on hardware yet |
 
@@ -52,10 +52,10 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Repository checks | 🟡 | The repository check, the check of the pictures and the 3 tests of the base run in CI and pass. |
-| Tests | 🟡 | The 258 tests of the Rust code and the 3 of the base pass on a computer. They use only data made by the tests themselves; none has run on a real corpus. They include a simulated golden set whose copies fail on purpose (a bit changed, a file gone, an extra file, a folder in place of a file) and a simulated tool that gets worse, loses cases or returns cut results. |
+| Tests | 🟡 | The 259 tests of the Rust code and the 3 of the base pass on a computer. They use only data made by the tests themselves; none has run on a real corpus. They include a simulated golden set whose copies fail on purpose (a bit changed, a file gone, an extra file, a folder in place of a file) and a simulated tool that gets worse, loses cases or returns cut results. One test runs every corpus command over a synthetic corpus made from a seed; no file of a real design is read. |
 | Real hardware | 🟠 | Not run on any machine or board: nothing here has been tried on hardware. |
 | Planned function | 🟠 | Written: manifests of golden sets, verification of copies, classified results, the comparison with golden files and the gate. Not written: the invariant tests and the reduction of a real project, which waits for the readers of the design tool. |
-| Requirements | 🟠 | Of the 56 requirements, 49 are implemented, 5 are at prototype and 2 are planned; none is validated, and everything has only run on data made by the tests. |
+| Requirements | 🟠 | Of the 57 requirements, 50 are implemented, 5 are at prototype and 2 are planned; none is validated, and everything has only run on data made by the tests. |
 
 ## 🎯 Overview
 
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Testing
 
-The code has 258 tests (`cargo test`) and the base has 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); all pass on a computer. The CI runs the repository check, the check of the pictures, the tests of the base and, for the Rust code, the format check, clippy with warnings as errors and the tests on Linux and Windows.
+The code has 259 tests (`cargo test`) and the base has 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); all pass on a computer. The CI runs the repository check, the check of the pictures, the tests of the base and, for the Rust code, the format check, clippy with warnings as errors and the tests on Linux and Windows.
 
 ## 🏗️ Build & Release
 
