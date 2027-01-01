@@ -53,6 +53,8 @@ fn parse_lines(text: &str, config: &Config, observed: bool) -> Result<Vec<Line>,
             what: "oracle bytes",
         });
     }
+    // Some Windows editors put a byte order mark first; it is not part of the first case name.
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let mut out = Vec::new();
     let mut seen = BTreeSet::new();
     for (index, raw) in text.lines().enumerate() {
@@ -256,6 +258,23 @@ mod tests {
     use crate::classify::parse_results;
 
     const GOLDEN: &str = "a\tL0:opens-clean\ttrue\na\tL3:drc-errors\t0\nb\tL0:opens-clean\ttrue\n";
+
+    #[test]
+    fn a_byte_order_mark_does_not_change_what_is_compared() {
+        let marked = format!("\u{feff}{GOLDEN}");
+        let plain = compare(GOLDEN, GOLDEN, &Config::default()).unwrap();
+        for (golden, observed) in [(marked.as_str(), GOLDEN), (GOLDEN, marked.as_str())] {
+            assert_eq!(
+                compare(golden, observed, &Config::default()).unwrap(),
+                plain
+            );
+        }
+        let commented = format!("\u{feff}# written by an editor\n{GOLDEN}");
+        assert_eq!(
+            compare(&commented, GOLDEN, &Config::default()).unwrap(),
+            plain
+        );
+    }
 
     fn get(results: &[CaseResult], case: &str, level: u8) -> Outcome {
         results

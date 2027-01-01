@@ -52,7 +52,7 @@ Cada linha é uma parte deste repositório e a luz diz até onde chega hoje. É 
 | Área | Estado | O que significa aqui |
 |---|---|---|
 | Verificações do repositório | 🟡 | A verificação do repositório, a das imagens e os 3 testes da base correm na CI e passam. |
-| Testes | 🟡 | Os 259 testes do código Rust e os 3 da base passam num computador. Usam apenas dados criados pelos próprios testes; nenhum foi executado com um corpus real. Incluem um conjunto de referência simulado cujas cópias falham de propósito (um bit alterado, um ficheiro em falta, um ficheiro a mais, uma pasta no lugar de um ficheiro) e uma ferramenta simulada que piora, perde casos ou devolve resultados cortados. Um teste percorre todos os comandos de corpus sobre um corpus sintético feito a partir de uma semente; não é lido nenhum ficheiro de um desenho real. |
+| Testes | 🟡 | Os 260 testes do código Rust e os 3 da base passam num computador. Usam apenas dados criados pelos próprios testes; nenhum foi executado com um corpus real. Incluem um conjunto de referência simulado cujas cópias falham de propósito (um bit alterado, um ficheiro em falta, um ficheiro a mais, uma pasta no lugar de um ficheiro) e uma ferramenta simulada que piora, perde casos ou devolve resultados cortados. Um teste percorre todos os comandos de corpus sobre um corpus sintético feito a partir de uma semente; não é lido nenhum ficheiro de um desenho real. |
 | Hardware real | 🟠 | Não foi executado em nenhuma máquina nem placa: nada aqui foi experimentado em hardware. |
 | Função planeada | 🟠 | Escrito: manifestos de conjuntos de referência, verificação de cópias, resultados classificados, a comparação com ficheiros de referência e a barreira. Por escrever: os testes de invariantes e a redução de um projeto real, que espera pelos leitores da ferramenta de projeto. |
 | Requisitos | 🟠 | Dos 57 requisitos, 50 estão implementados, 5 em protótipo e 2 planeados; nenhum está validado e tudo só correu com dados feitos pelos testes. |
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Testes
 
-O código tem 259 testes (`cargo test`) e a base tem 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
+O código tem 260 testes (`cargo test`) e a base tem 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); todos passam num computador. A CI executa a verificação do repositório, a das imagens, os testes da base e, para o código Rust, a verificação do formato, o clippy com os avisos tratados como erros e os testes em Linux e Windows.
 
 ## 🏗️ Compilação e publicação
 
