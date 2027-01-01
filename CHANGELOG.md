@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **A rebuild that fails leaves nothing behind (fix):** the copy is written beside the target and renamed at the end; a large manifest is no longer searched once for each file.
+- **A copy with another `SHA256SUMS` is told (fix).**
+- **The warning of an empty `report_salt` comes with every command that writes hashes of names (fix).**
+- **A key written twice in the settings is refused (fix).**
 - **A mistyped corpus folder is not an empty corpus (fix):** `corpus-inventory` of a folder that cannot be read ends with an error instead of the digest of nothing.
 - An unclassified difference is reported with the real line of the observed file, comments and blank lines counted (fix).
 - A change of documents only runs the tests, because they read those documents.

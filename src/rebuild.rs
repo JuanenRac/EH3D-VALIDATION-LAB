@@ -52,12 +52,13 @@ pub fn rebuild(
         }
     }
     let report = verify_copies(manifest, copies, config)?;
+    let listed_paths: BTreeMap<&str, &str> = manifest.iter().map(|(p, _)| (p, p)).collect();
     let mut source: BTreeMap<&str, usize> = BTreeMap::new();
     for (index, copy) in report.copies.iter().enumerate() {
         for (path, status) in &copy.entries {
             if *status == EntryStatus::Ok {
-                if let Some((listed, _)) = manifest.iter().find(|(p, _)| p == path) {
-                    source.entry(listed).or_insert(index);
+                if let Some(listed) = listed_paths.get(path.as_str()) {
+                    source.entry(*listed).or_insert(index);
                 }
             }
         }
@@ -75,35 +76,57 @@ pub fn rebuild(
             taken,
         });
     }
-    let io = |path: &Path| {
-        let path = path.to_path_buf();
-        move |source| LabError::Io { path, source }
-    };
-    fs::create_dir(target).map_err(io(target))?;
     let mut written = 0;
-    for (path, expected) in manifest.iter() {
-        let index = source[path];
-        let to = target.join(path);
-        if let Some(parent) = to.parent() {
-            fs::create_dir_all(parent).map_err(io(parent))?;
+    publish(target, |staging| {
+        for (path, expected) in manifest.iter() {
+            let index = source[path];
+            let to = staging.join(path);
+            if let Some(parent) = to.parent() {
+                fs::create_dir_all(parent).map_err(io(parent))?;
+            }
+            fs::copy(copies[index].join(path), &to).map_err(io(&to))?;
+            let read = fs::File::open(&to)
+                .and_then(sha256_reader)
+                .map_err(io(&to))?;
+            if read != expected {
+                return Err(LabError::CopyMismatch);
+            }
+            taken[index] += 1;
+            written += 1;
         }
-        fs::copy(copies[index].join(path), &to).map_err(io(&to))?;
-        let read = fs::File::open(&to)
-            .and_then(sha256_reader)
-            .map_err(io(&to))?;
-        if read != expected {
-            return Err(LabError::CopyMismatch);
-        }
-        taken[index] += 1;
-        written += 1;
-    }
-    let sums = target.join(MANIFEST_NAME);
-    fs::write(&sums, manifest.render()).map_err(io(&sums))?;
+        let sums = staging.join(MANIFEST_NAME);
+        fs::write(&sums, manifest.render()).map_err(io(&sums))
+    })?;
     Ok(Rebuilt {
         written,
         lost,
         taken,
     })
+}
+
+fn io(path: &Path) -> impl FnOnce(std::io::Error) -> LabError {
+    let path = path.to_path_buf();
+    move |source| LabError::Io { path, source }
+}
+
+/// Fill a new folder beside `target` and give it the name of the target only when `fill` succeeded; after a failure the folder is removed.
+fn publish(
+    target: &Path,
+    fill: impl FnOnce(&Path) -> Result<(), LabError>,
+) -> Result<(), LabError> {
+    let mut name = target
+        .file_name()
+        .ok_or(LabError::UnsafeTarget)?
+        .to_os_string();
+    name.push(format!(".part-{}", std::process::id()));
+    let staging = target.with_file_name(name);
+    // create_dir, not create_dir_all: a folder that is already there is not ours to fill or to remove
+    fs::create_dir(&staging).map_err(io(&staging))?;
+    let done = fill(&staging).and_then(|()| fs::rename(&staging, target).map_err(io(target)));
+    if done.is_err() {
+        let _ = fs::remove_dir_all(&staging);
+    }
+    done
 }
 
 #[cfg(test)]
@@ -161,6 +184,22 @@ mod tests {
         assert_eq!(done.written, 0);
         assert_eq!(done.lost, ["two.txt"]);
         assert!(!new.exists());
+    }
+
+    #[test]
+    fn a_copy_that_stops_halfway_leaves_neither_the_target_nor_a_part_of_it() {
+        let work = tempfile::tempdir().unwrap();
+        let new = work.path().join("new");
+        let stopped = publish(&new, |staging| {
+            fs::write(staging.join("one.txt"), b"first").unwrap();
+            Err(LabError::CopyMismatch)
+        });
+        assert!(
+            matches!(stopped, Err(LabError::CopyMismatch)),
+            "{stopped:?}"
+        );
+        assert!(!new.exists());
+        assert_eq!(fs::read_dir(work.path()).unwrap().count(), 0);
     }
 
     #[test]

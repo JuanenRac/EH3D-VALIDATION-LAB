@@ -67,6 +67,7 @@ impl Config {
     /// Parse a configuration text. Blank lines and lines starting with `#` are ignored.
     pub fn parse(text: &str) -> Result<Config, LabError> {
         let mut config = Config::default();
+        let mut seen = std::collections::BTreeSet::new();
         // the byte order mark that some editors of Windows put at the start of a UTF-8 file is not part of the text
         for (index, raw) in text
             .strip_prefix('\u{feff}')
@@ -88,6 +89,10 @@ impl Config {
                 line,
                 key: key.to_string(),
             };
+            // the last of two lines would win without a word
+            if !seen.insert(key.to_string()) {
+                return Err(bad());
+            }
             match key {
                 "min_copies" => {
                     config.min_copies = value.parse().ok().filter(|n| *n >= 1).ok_or_else(bad)?
@@ -176,6 +181,14 @@ fn parse_bool(value: &str) -> Option<bool> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_key_written_twice_is_refused() {
+        assert!(matches!(
+            Config::parse("min_copies = 3\nmin_copies = 1\n"),
+            Err(LabError::ConfigBadValue { line: 2, .. })
+        ));
+    }
 
     #[test]
     fn empty_text_gives_the_conservative_defaults() {
