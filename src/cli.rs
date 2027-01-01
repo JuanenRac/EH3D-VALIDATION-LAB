@@ -228,14 +228,18 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Failure> {
             let _ = writeln!(out, "{json}");
             Ok(0)
         }
-        ("gate", [baseline, results]) => match judge(baseline, results, &config, out)? {
-            Some(report) => {
-                let _ = writeln!(out, "{}", report.to_json()?);
-                Ok(i32::from(!report.passed))
+        ("gate", [baseline, results]) => {
+            warn_empty_salt(&config);
+            match judge(baseline, results, &config, out)? {
+                Some(report) => {
+                    let _ = writeln!(out, "{}", report.to_json()?);
+                    Ok(i32::from(!report.passed))
+                }
+                None => Ok(1),
             }
-            None => Ok(1),
-        },
+        }
         ("gate-report", rest) => {
+            warn_empty_salt(&config);
             let (lang, files) = match rest {
                 [flag, code, files @ ..] if flag == "--lang" => {
                     let lang = Lang::ALL.into_iter().find(|l| l.code() == code.as_str());
@@ -270,6 +274,7 @@ fn dispatch(args: &[String], out: &mut dyn Write) -> Result<i32, Failure> {
                 .chain(others)
                 .map(PathBuf::from)
                 .collect();
+            warn_empty_salt(&config);
             let done = rebuild(&manifest, &copies, Path::new(target), &config)?;
             for (index, taken) in done.taken.iter().enumerate() {
                 let _ = writeln!(out, "copy {}: {taken} files taken", index + 1);
@@ -366,6 +371,28 @@ fn verify_command(rest: &[String], config: &Config, out: &mut dyn Write) -> Resu
     }
     let roots: Vec<PathBuf> = copies.iter().map(PathBuf::from).collect();
     let report = verify_copies(&manifest, &roots, config)?;
+    if !show_paths {
+        warn_empty_salt(config);
+    }
+    // the list inside a copy is not part of the comparison, so one that says something else is told
+    let listed = manifest.render();
+    for (index, root) in roots.iter().enumerate() {
+        let own = root.join(MANIFEST_NAME);
+        if !own.is_file() {
+            continue;
+        }
+        let same = read_text(&own, config.max_manifest_bytes)
+            .ok()
+            .and_then(|text| Manifest::parse(&text, config).ok())
+            .is_some_and(|m| m.render() == listed);
+        if !same {
+            let _ = writeln!(
+                out,
+                "# warning: the {MANIFEST_NAME} of copy {} is not the list given",
+                index + 1
+            );
+        }
+    }
     let name = |path: &str| {
         if show_paths {
             one_line(path)
@@ -492,6 +519,37 @@ mod tests {
             b.to_str().unwrap(),
         ]);
         assert!(shown.contains("case-secret.brd"));
+    }
+
+    #[test]
+    fn a_copy_with_another_list_of_sums_is_told() {
+        let work = tempfile::tempdir().unwrap();
+        let (a, b) = (work.path().join("a"), work.path().join("b"));
+        for d in [&a, &b] {
+            fs::create_dir_all(d).unwrap();
+            fs::write(d.join("case.brd"), b"board bytes").unwrap();
+        }
+        let (_, text, _) = call(&["manifest", a.to_str().unwrap()]);
+        let sums = work.path().join("SHA256SUMS");
+        fs::write(&sums, &text).unwrap();
+        fs::write(a.join("SHA256SUMS"), &text).unwrap();
+        fs::write(
+            b.join("SHA256SUMS"),
+            format!("{}  case.brd\n", "0".repeat(64)),
+        )
+        .unwrap();
+        let (code, report, _) = call(&[
+            "verify",
+            sums.to_str().unwrap(),
+            a.to_str().unwrap(),
+            b.to_str().unwrap(),
+        ]);
+        assert_eq!(code, 0, "{report}");
+        assert!(
+            report.contains("of copy 2 is not the list given"),
+            "{report}"
+        );
+        assert!(!report.contains("of copy 1 is not"), "{report}");
     }
 
     #[test]

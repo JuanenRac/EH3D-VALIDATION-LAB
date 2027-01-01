@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Rust%20%2B%20Python-blue.svg" alt="Rust and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-262-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-266-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Verifica di onestà - cosa funziona oggi:** una piccola libreria Rust con riga di comando che scrive e verifica il manifesto delle somme di controllo di un insieme di riferimento rispetto a copie ridondanti, legge file di risultati in cui ogni errore deve avere una classe e confronta un'esecuzione con una base di partenza tramite un cancello. Ha 258 test propri e passano su un computer. È stata usata solo con dati creati dai suoi stessi test: mai su un corpus reale né su un vero insieme di riferimento. Non legge alcun file di progetto, non esegue alcuno strumento di riferimento e non acquisisce ancora da sé l'output di alcuno strumento di progettazione. Il confronto con i file di riferimento (`oracle`) confronta, controllo per controllo, i valori scritti in un file di riferimento e in un file osservato. I test degli invarianti non esistono, e il riduttore di casi (`reduce`) e `anonymise` sono stati eseguiti solo su casi prodotti dai propri test. Può inoltre creare una nuova copia pulita dai file intatti di copie danneggiate (`rebuild`) e scrivere il risultato del cancello come documento nelle otto lingue della suite (`gate-report --lang`). `observed` trasforma i valori di uno studio dell'esploratore di progetto in un file di osservati che `oracle` legge.
+**Verifica di onestà - cosa funziona oggi:** una piccola libreria Rust con riga di comando che scrive e verifica il manifesto delle somme di controllo di un insieme di riferimento rispetto a copie ridondanti, legge file di risultati in cui ogni errore deve avere una classe e confronta un'esecuzione con una base di partenza tramite un cancello. Ha 263 test propri e passano su un computer. È stata usata solo con dati creati dai suoi stessi test: mai su un corpus reale né su un vero insieme di riferimento. Non legge alcun file di progetto, non esegue alcuno strumento di riferimento e non acquisisce ancora da sé l'output di alcuno strumento di progettazione. Il confronto con i file di riferimento (`oracle`) confronta, controllo per controllo, i valori scritti in un file di riferimento e in un file osservato. I test degli invarianti non esistono, e il riduttore di casi (`reduce`) e `anonymise` sono stati eseguiti solo su casi prodotti dai propri test. Può inoltre creare una nuova copia pulita dai file intatti di copie danneggiate (`rebuild`) e scrivere il risultato del cancello come documento nelle otto lingue della suite (`gate-report --lang`). `observed` trasforma i valori di uno studio dell'esploratore di progetto in un file di osservati che `oracle` legge.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Versione | `0.1.0` |
 | Maturità | Impalcatura |
-| Test | 262 |
+| Test | 266 |
 | Stack tecnologico | Rust, Python 3.10+ |
 | Su hardware reale | Non ancora eseguito su hardware |
 
@@ -52,7 +52,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Controlli del repository | 🟡 | Il controllo del repository, quello delle immagini e i 3 test della base girano nella CI e passano. |
-| Test | 🟡 | I 260 test del codice Rust e i 3 della base passano su un computer. Usano solo dati creati dai test stessi; nessuno è stato eseguito su un corpus reale. Includono un insieme di riferimento simulato le cui copie falliscono di proposito (un bit cambiato, un file mancante, un file in più, una cartella al posto di un file) e uno strumento simulato che peggiora, perde casi o restituisce risultati tagliati. Un test esegue tutti i comandi del corpus su un corpus sintetico generato da un seme; non viene letto nessun file di un progetto reale. |
+| Test | 🟡 | I 263 test del codice Rust e i 3 della base passano su un computer. Usano solo dati creati dai test stessi; nessuno è stato eseguito su un corpus reale. Includono un insieme di riferimento simulato le cui copie falliscono di proposito (un bit cambiato, un file mancante, un file in più, una cartella al posto di un file) e uno strumento simulato che peggiora, perde casi o restituisce risultati tagliati. Un test esegue tutti i comandi del corpus su un corpus sintetico generato da un seme; non viene letto nessun file di un progetto reale. |
 | Hardware reale | 🟠 | Non eseguito su nessuna macchina né scheda: nulla qui è stato provato su hardware. |
 | Funzione pianificata | 🟠 | Scritto: manifesti degli insiemi di riferimento, verifica delle copie, risultati classificati, il confronto con i file di riferimento e il cancello. Non scritto: i test degli invarianti e la riduzione di un progetto reale, che attende i lettori dello strumento di progetto. |
 | Requisiti | 🟠 | Dei 57 requisiti, 50 sono implementati, 5 a livello di prototipo e 2 pianificati; nessuno è validato e tutto è stato eseguito solo su dati prodotti dai test. |
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Test
 
-Il codice ha 260 test (`cargo test`) e la base ne ha 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); tutti passano su un computer. La CI esegue il controllo del repository, quello delle immagini, i test della base e, per il codice Rust, il controllo del formato, clippy con gli avvisi trattati come errori e i test su Linux e Windows.
+Il codice ha 263 test (`cargo test`) e la base ne ha 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); tutti passano su un computer. La CI esegue il controllo del repository, quello delle immagini, i test della base e, per il codice Rust, il controllo del formato, clippy con gli avvisi trattati come errori e i test su Linux e Windows.
 
 ## 🏗️ Compilazione e rilascio
 

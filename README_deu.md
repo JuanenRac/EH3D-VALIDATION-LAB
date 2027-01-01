@@ -18,14 +18,14 @@ GPL-3.0-or-later - see LICENSE
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-blue.svg" alt="GPL 3.0 or later">
   <img src="https://img.shields.io/badge/Stack-Rust%20%2B%20Python-blue.svg" alt="Rust and Python">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-262-2EA043.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-266-2EA043.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Ehrlichkeitscheck - was heute tatsächlich läuft:** eine kleine Rust-Bibliothek mit Kommandozeile, die das Prüfsummen-Manifest eines Referenzsatzes schreibt und gegen redundante Kopien prüft, Ergebnisdateien liest, in denen jeder Fehler eine Klasse tragen muss, und einen Lauf über ein Tor mit einer Ausgangsbasis vergleicht. Sie hat 258 eigene Tests, die auf einem Rechner bestehen. Sie wurde nur mit Daten benutzt, die ihre eigenen Tests erzeugen: nie mit einem echten Korpus oder einem echten Referenzsatz. Sie liest keine Entwurfsdatei, startet kein Referenzwerkzeug und übernimmt noch keine Ausgabe eines Entwurfswerkzeugs selbst. Der Vergleich mit Referenzdateien (`oracle`) vergleicht Prüfung für Prüfung die Werte einer Referenzdatei und einer Datei mit den beobachteten Werten. Die Invariantentests existieren nicht, und der Fallreduzierer (`reduce`) und `anonymise` liefen nur mit Fällen der eigenen Tests. Außerdem kann es aus den intakten Dateien beschädigter Kopien eine neue, saubere Kopie erstellen (`rebuild`) und das Ergebnis des Tors als Dokument in den acht Sprachen der Suite schreiben (`gate-report --lang`). `observed` macht aus den Kennzahlen einer Studie des Design-Explorers eine Beobachtungsdatei, die `oracle` liest.
+**Ehrlichkeitscheck - was heute tatsächlich läuft:** eine kleine Rust-Bibliothek mit Kommandozeile, die das Prüfsummen-Manifest eines Referenzsatzes schreibt und gegen redundante Kopien prüft, Ergebnisdateien liest, in denen jeder Fehler eine Klasse tragen muss, und einen Lauf über ein Tor mit einer Ausgangsbasis vergleicht. Sie hat 263 eigene Tests, die auf einem Rechner bestehen. Sie wurde nur mit Daten benutzt, die ihre eigenen Tests erzeugen: nie mit einem echten Korpus oder einem echten Referenzsatz. Sie liest keine Entwurfsdatei, startet kein Referenzwerkzeug und übernimmt noch keine Ausgabe eines Entwurfswerkzeugs selbst. Der Vergleich mit Referenzdateien (`oracle`) vergleicht Prüfung für Prüfung die Werte einer Referenzdatei und einer Datei mit den beobachteten Werten. Die Invariantentests existieren nicht, und der Fallreduzierer (`reduce`) und `anonymise` liefen nur mit Fällen der eigenen Tests. Außerdem kann es aus den intakten Dateien beschädigter Kopien eine neue, saubere Kopie erstellen (`rebuild`) und das Ergebnis des Tors als Dokument in den acht Sprachen der Suite schreiben (`gate-report --lang`). `observed` macht aus den Kennzahlen einer Studie des Design-Explorers eine Beobachtungsdatei, die `oracle` liest.
 
 ---
 
@@ -37,7 +37,7 @@ GPL-3.0-or-later - see LICENSE
 |---|---|
 | Version | `0.1.0` |
 | Reifegrad | Gerüst |
-| Tests | 262 |
+| Tests | 266 |
 | Technologie-Stack | Rust, Python 3.10+ |
 | Auf echter Hardware | Noch nicht auf Hardware ausgeführt |
 
@@ -52,7 +52,7 @@ Jede Zeile ist ein Teil dieses Repositorys, und die Ampel sagt, wie weit er heut
 | Bereich | Stand | Was das hier bedeutet |
 |---|---|---|
 | Repository-Prüfungen | 🟡 | Die Repository-Prüfung, die Prüfung der Bilder und die 3 Tests der Basis laufen in der CI und bestehen. |
-| Tests | 🟡 | Die 260 Tests des Rust-Codes und die 3 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen; keiner lief auf einem echten Korpus. Dazu gehören ein simulierter Referenzsatz, dessen Kopien absichtlich Fehler haben (ein geändertes Bit, eine fehlende Datei, eine zusätzliche Datei, ein Ordner statt einer Datei), und ein simuliertes Werkzeug, das schlechter wird, Fälle verliert oder abgeschnittene Ergebnisse liefert. Ein Test durchläuft alle Korpus-Befehle mit einem synthetischen Korpus aus einem Startwert; keine Datei eines echten Entwurfs wird gelesen. |
+| Tests | 🟡 | Die 263 Tests des Rust-Codes und die 3 der Basis bestehen auf einem Rechner. Sie verwenden nur Daten, die die Tests selbst erzeugen; keiner lief auf einem echten Korpus. Dazu gehören ein simulierter Referenzsatz, dessen Kopien absichtlich Fehler haben (ein geändertes Bit, eine fehlende Datei, eine zusätzliche Datei, ein Ordner statt einer Datei), und ein simuliertes Werkzeug, das schlechter wird, Fälle verliert oder abgeschnittene Ergebnisse liefert. Ein Test durchläuft alle Korpus-Befehle mit einem synthetischen Korpus aus einem Startwert; keine Datei eines echten Entwurfs wird gelesen. |
 | Echte Hardware | 🟠 | Auf keiner Maschine und keiner Platine ausgeführt: nichts hier wurde auf Hardware ausprobiert. |
 | Geplante Funktion | 🟠 | Geschrieben: Manifeste von Referenzsätzen, Prüfung der Kopien, klassifizierte Ergebnisse, der Vergleich mit Referenzdateien und das Tor. Nicht geschrieben: die Invariantentests und die Reduktion eines echten Projekts, die auf die Leser des Entwurfswerkzeugs wartet. |
 | Anforderungen | 🟠 | Von den 57 Anforderungen sind 50 umgesetzt, 5 im Prototyp und 2 geplant; keine ist validiert, und alles lief bisher nur mit von den Tests erzeugten Daten. |
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Tests
 
-Der Code hat 260 Tests (`cargo test`), die Basis hat 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
+Der Code hat 263 Tests (`cargo test`), die Basis hat 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); alle bestehen auf einem Rechner. Die CI führt die Repository-Prüfung, die Prüfung der Bilder, die Tests der Basis und für den Rust-Code die Formatprüfung, clippy mit Warnungen als Fehlern und die Tests unter Linux und Windows aus.
 
 ## 🏗️ Build und Veröffentlichung
 
