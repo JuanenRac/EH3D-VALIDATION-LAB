@@ -52,7 +52,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Comprobaciones del repositorio | 🟡 | La comprobación del repositorio, la de las imágenes y las 3 pruebas de la base se ejecutan en el CI y pasan. |
-| Pruebas | 🟡 | Las 259 pruebas del código Rust y las 3 de la base pasan en un ordenador. Usan solo datos creados por las propias pruebas; ninguna se ha ejecutado con un corpus real. Incluyen un conjunto de referencia simulado cuyas copias fallan a propósito (un bit cambiado, un archivo ausente, un archivo de más, una carpeta en lugar de un archivo) y una herramienta simulada que empeora, pierde casos o devuelve resultados cortados. Una prueba recorre todas las órdenes de corpus sobre un corpus sintético hecho a partir de una semilla; no se lee ningún archivo de un diseño real. |
+| Pruebas | 🟡 | Las 260 pruebas del código Rust y las 3 de la base pasan en un ordenador. Usan solo datos creados por las propias pruebas; ninguna se ha ejecutado con un corpus real. Incluyen un conjunto de referencia simulado cuyas copias fallan a propósito (un bit cambiado, un archivo ausente, un archivo de más, una carpeta en lugar de un archivo) y una herramienta simulada que empeora, pierde casos o devuelve resultados cortados. Una prueba recorre todas las órdenes de corpus sobre un corpus sintético hecho a partir de una semilla; no se lee ningún archivo de un diseño real. |
 | Hardware real | 🟠 | No se ha ejecutado en ninguna máquina ni placa: nada de aquí se ha probado en hardware. |
 | Función planificada | 🟠 | Escrito: manifiestos de juegos dorados, verificación de copias, resultados clasificados, la comparación con archivos dorados y la puerta. Sin escribir: las pruebas de invariantes y la reducción de un proyecto real, que espera a los lectores de la herramienta de diseño. |
 | Requisitos | 🟠 | De los 57 requisitos, 50 están implementados, 5 en prototipo y 2 planificados; ninguno está validado y todo solo se ha ejecutado con datos hechos por las pruebas. |
@@ -91,7 +91,7 @@ python -I -m unittest discover -s tools -p "test_*.py"
 
 ## 🧪 Pruebas
 
-El código tiene 259 pruebas (`cargo test`) y la base tiene 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
+El código tiene 260 pruebas (`cargo test`) y la base tiene 3 (`python -I -m unittest discover -s tools -p "test_*.py"`); todas pasan en un ordenador. El CI ejecuta la comprobación del repositorio, la de las imágenes, las pruebas de la base y, para el código Rust, la comprobación de formato, clippy con las advertencias como errores y las pruebas en Linux y Windows.
 
 ## 🏗️ Compilación y publicación
 
