@@ -154,10 +154,15 @@ fn walk(root: &Path, config: &Config) -> Result<Found, LabError> {
     };
     let mut pending = vec![(root.to_path_buf(), String::new())];
     while let Some((dir, prefix)) = pending.pop() {
-        let Ok(read) = fs::read_dir(&dir) else {
-            // a folder that cannot be read is counted, not fatal: a corpus is somebody's disk
-            found.skipped_unsupported += 1;
-            continue;
+        let read = match fs::read_dir(&dir) {
+            Ok(read) => read,
+            // the folder that was named must be there: a mistyped path is not an empty corpus
+            Err(source) if prefix.is_empty() => return Err(io_error(&dir)(source)),
+            // a folder inside that cannot be read is counted, not fatal: a corpus is somebody's disk
+            Err(_) => {
+                found.skipped_unsupported += 1;
+                continue;
+            }
         };
         for item in read {
             let Ok(item) = item else {
