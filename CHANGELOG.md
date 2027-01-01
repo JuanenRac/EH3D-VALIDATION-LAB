@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- **A mistyped corpus folder is not an empty corpus (fix):** `corpus-inventory` of a folder that cannot be read ends with an error instead of the digest of nothing.
+- An unclassified difference is reported with the real line of the observed file, comments and blank lines counted (fix).
 - A change of documents only runs the tests, because they read those documents.
 - `oracle` ignores the byte order mark at the start of a golden or observed file, which made the first case count as lost.
 

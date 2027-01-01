@@ -34,6 +34,8 @@ struct Line {
     check: String,
     value: String,
     class: Option<FailureClass>,
+    /// The 1-based line of the file, comments and blank lines counted.
+    line: usize,
 }
 
 /// What a comparison found, as counts that carry no case name, check name or value.
@@ -100,6 +102,7 @@ fn parse_lines(text: &str, config: &Config, observed: bool) -> Result<Vec<Line>,
             check: parts[1].to_string(),
             value: parts[2].to_string(),
             class,
+            line,
         });
     }
     Ok(out)
@@ -131,9 +134,9 @@ pub fn compare(
             Some((o, _)) if o.value == g.value => summary.agreed += 1,
             Some((o, _)) => {
                 summary.differed += 1;
-                let class = o.class.ok_or(LabError::UnclassifiedFailure {
-                    line: line_of(&observed_lines, o),
-                })?;
+                let class = o
+                    .class
+                    .ok_or(LabError::UnclassifiedFailure { line: o.line })?;
                 *entry = Some(entry.map_or(class, |c| c.min(class)));
             }
             None => {
@@ -157,15 +160,6 @@ pub fn compare(
         })
         .collect();
     Ok((results, summary))
-}
-
-/// The 1-based position of an observed line among the lines that count (blank and comment lines are not counted, so this is a position in the list, used only to point
-/// the person at the line).
-fn line_of(lines: &[Line], wanted: &Line) -> usize {
-    lines
-        .iter()
-        .position(|l| l == wanted)
-        .map_or(0, |index| index + 1)
 }
 
 /// What is read of a study of EH3D-DESIGN-EXPLORER: each alternative is a case and each of its figures a check.

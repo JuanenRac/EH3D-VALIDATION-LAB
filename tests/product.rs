@@ -924,8 +924,8 @@ fn a_different_value_takes_the_class_of_the_observation() {
 
 #[test]
 fn a_different_value_without_a_class_is_refused_with_its_line() {
-    let e = compare("c\tL0:a\t1\n", "# c\nc\tL0:a\t2\n", &cfg()).unwrap_err();
-    assert!(matches!(e, LabError::UnclassifiedFailure { line: 1 }));
+    let e = compare("c\tL0:a\t1\n", "# c\n\n# d\nc\tL0:a\t2\n", &cfg()).unwrap_err();
+    assert!(matches!(e, LabError::UnclassifiedFailure { line: 4 }));
 }
 
 #[test]
@@ -1363,11 +1363,10 @@ fn the_inventory_of_an_empty_folder_is_empty_and_has_the_digest_of_nothing() {
 }
 
 #[test]
-fn a_missing_folder_is_counted_as_not_readable_and_is_not_an_error() {
+fn a_missing_folder_is_an_error_and_not_an_empty_corpus() {
     let dir = tempfile::tempdir().unwrap();
-    let inv = corpus::inventory(&dir.path().join("nope"), &cfg()).unwrap();
-    assert_eq!(inv.design_files, 0);
-    assert_eq!(inv.skipped_unsupported, 1);
+    let e = corpus::inventory(&dir.path().join("nope"), &cfg()).unwrap_err();
+    assert!(matches!(e, LabError::Io { .. }));
 }
 
 #[test]
