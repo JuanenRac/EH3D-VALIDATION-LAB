@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.1] - Corpus copies and inventories that tell what is wrong
+
+**Fixes:** a failed rebuild leaves nothing behind, a mistyped corpus folder is an error, and repeated settings and differing checksum manifests are told.
+
+**Tests:** a pass of the corpus commands over a synthetic corpus.
+
 ### Fixed
 
 - **A rebuild that fails leaves nothing behind (fix):** the copy is written beside the target and renamed at the end; a large manifest is no longer searched once for each file.
